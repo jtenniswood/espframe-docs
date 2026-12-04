@@ -31,7 +31,11 @@ jobs:
       - name: Build and validate the site
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
-        run: DOCS_SITE_URL="${PAGES_URL%/}/" npm run check:pr
+        shell: bash
+        run: |
+          # Pages can report HTTP while the custom domain already serves HTTPS.
+          site_url="${PAGES_URL/#http:/https:}"
+          DOCS_SITE_URL="${site_url%/}/" npm run check:pr
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs/.vitepress/dist
