@@ -24,3 +24,12 @@ support, so a route such as `/install` serves `install.html`. Without
 
 Firmware manifests and downloads resolve on the existing Espframe firmware
 host. The star badge reads the public Espframe project on GitHub.
+
+## GitHub Pages
+
+GitHub requires a plan that supports Pages for private repositories. In the
+docs repository, select **Settings → Pages → Build and deployment → GitHub
+Actions**. The deployment workflow publishes from `main` and derives the
+site URL from Pages, including the default `/espframe-docs/` project path or
+a custom domain configured on this repository. The workflow validates the
+build before publishing.

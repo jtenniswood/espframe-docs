@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "docs/.vitepress/dist"
 CUSTOM_SITE_URL = os.environ.get("DOCS_SITE_URL")
 BASE_URL = CUSTOM_SITE_URL or "https://jtenniswood.github.io/espframe/"
+BASE_PATH = urlsplit(CUSTOM_SITE_URL).path if CUSTOM_SITE_URL else "/"
 NON_SEARCHABLE = {
     "repository-governance",
     "source-ownership",
@@ -174,8 +175,11 @@ def main() -> int:
             path = unquote(target.path)
             if not path:
                 target_slug = slug
+            elif path.startswith(BASE_PATH):
+                target_slug = path.removeprefix(BASE_PATH).strip("/")
             elif path.startswith("/"):
-                target_slug = path.strip("/")
+                errors.append(f"{source}: internal link escapes the published path: {href}")
+                continue
             else:
                 continue
             if target_slug in pages:
@@ -200,7 +204,7 @@ def main() -> int:
             errors.append("index.html: header links must match the docs navigation")
         if home.nav_links.get("sidebar-aria-label"):
             errors.append("index.html: the marketing homepage should use the full page width")
-        if guide is None or "/" not in guide.nav_links.get("sidebar-aria-label", []):
+        if guide is None or BASE_PATH not in guide.nav_links.get("sidebar-aria-label", []):
             errors.append("install.html: the docs sidebar must link back to the homepage")
 
     if guide:
@@ -233,11 +237,11 @@ def main() -> int:
     elif f"{BASE_URL}faq" not in ai_txt.read_text(encoding="utf-8"):
         errors.append("ai.txt: missing FAQ discovery link")
     robots = DIST / "robots.txt"
-    if CUSTOM_SITE_URL:
+    if CUSTOM_SITE_URL and BASE_PATH == "/":
         if not robots.is_file() or f"Sitemap: {BASE_URL}sitemap.xml" not in robots.read_text(encoding="utf-8"):
             errors.append("robots.txt: missing custom-domain sitemap")
     elif robots.exists():
-        errors.append("robots.txt: expected only for a custom-domain build")
+        errors.append("robots.txt: expected only for a site at the host root")
 
     if errors:
         print("Docs discovery check failed:")

@@ -3,14 +3,16 @@ title: Immich Photo Frame Overview
 description: The EspFrame Immich photo frame overview has moved.
 ---
 
-<script>
+<script setup>
+import { withBase } from 'vitepress'
+
 if (typeof window !== 'undefined') {
   const legacyAnchors = {
     '#how-setup-works': 'get-started',
     '#privacy-model': 'privacy',
     '#related-guides': 'get-started',
   };
-  const target = new URL('/', window.location.origin);
+  const target = new URL(withBase('/'), window.location.origin);
   const legacyHash = window.location.hash;
   const section = legacyAnchors[legacyHash] || legacyHash.slice(1);
   if (section) target.hash = section;

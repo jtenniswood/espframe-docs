@@ -13,6 +13,8 @@ jobs:
         include:
           - target: default
             site_url: ''
+          - target: GitHub Pages project path
+            site_url: https://jtenniswood.github.io/espframe-docs/
           - target: custom domain
             site_url: https://docs.example.com/
     env:
