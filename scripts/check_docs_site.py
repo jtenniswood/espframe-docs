@@ -40,6 +40,7 @@ class PageParser(html.parser.HTMLParser):
         self.links: list[str] = []
         self.nav_links: dict[str, list[str]] = {}
         self.nav_label: str | None = None
+        self.hero_image: dict[str, str | None] = {}
         self.visible_text = ""
         self.json_ld: list[dict] = []
 
@@ -59,6 +60,12 @@ class PageParser(html.parser.HTMLParser):
             self.links.append(href)
             if tag == "a" and self.nav_label:
                 self.nav_links[self.nav_label].append(href)
+        if tag == "img" and "frame-home__hardware-photo" in (attrs_dict.get("class") or "").split():
+            self.hero_image = attrs_dict
+            for candidate in (attrs_dict.get("srcset") or "").split(","):
+                parts = candidate.split()
+                if parts:
+                    self.links.append(parts[0])
         if tag == "meta":
             key = attrs_dict.get("name") or attrs_dict.get("property")
             if key:
@@ -198,6 +205,8 @@ def main() -> int:
         for anchor in ("demo", "get-started", "what-you-need", "where-to-buy", "privacy", "faq"):
             if anchor not in home.ids:
                 errors.append(f"index.html: missing homepage anchor #{anchor}")
+        if not home.hero_image.get("srcset") or home.hero_image.get("fetchpriority") != "high":
+            errors.append("index.html: the homepage hero needs responsive sources and high fetch priority")
         nav_label = "main-nav-aria-label"
         links = home.nav_links.get(nav_label)
         if not links or guide is None or links != guide.nav_links.get(nav_label):

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { projectRepository, projectRepositoryApi } from '../../project-links'
 
 const stars = ref(null)
@@ -8,7 +8,12 @@ const starLabel = computed(() => {
   return new Intl.NumberFormat('en', { notation: 'compact' }).format(stars.value)
 })
 
-onMounted(async () => {
+let desktop
+let requested = false
+
+async function loadStars() {
+  if (!desktop.matches || requested) return
+  requested = true
   try {
     const response = await fetch(projectRepositoryApi, {
       headers: { Accept: 'application/vnd.github+json' },
@@ -19,7 +24,14 @@ onMounted(async () => {
   } catch {
     stars.value = null
   }
+}
+
+onMounted(() => {
+  desktop = window.matchMedia('(min-width: 768px)')
+  desktop.addEventListener('change', loadStars)
+  loadStars()
 })
+onUnmounted(() => desktop.removeEventListener('change', loadStars))
 </script>
 
 <template>

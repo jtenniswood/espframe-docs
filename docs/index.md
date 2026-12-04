@@ -26,7 +26,16 @@ import './.vitepress/theme/home.css'
           <a class="frame-home__button frame-home__button--secondary" href="#demo">Try the demo</a>
         </div>
       </div>
-      <img class="frame-home__hardware-photo" :src="withBase('/espframe.png')" alt="EspFrame displaying Immich photos on a Guition ESP32-P4 touchscreen" width="1024" height="828" fetchpriority="high">
+      <img
+        class="frame-home__hardware-photo"
+        :src="withBase('/espframe-1024.webp')"
+        :srcset="[480, 768, 1024].map(width => withBase('/espframe-' + width + '.webp') + ' ' + width + 'w').join(', ')"
+        sizes="(max-width: 760px) calc(100vw - max(40px, 9vw)), (max-width: 959px) 50vw, (max-width: 1247px) 61vw, 760px"
+        alt="EspFrame displaying Immich photos on a Guition ESP32-P4 touchscreen"
+        width="1024"
+        height="828"
+        fetchpriority="high"
+      >
     </div>
   </section>
   <div class="frame-home__wrap">
