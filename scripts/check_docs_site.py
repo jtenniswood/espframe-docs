@@ -217,6 +217,14 @@ def main() -> int:
         if step_urls != [f"{guide.canonical}#{anchor}" for anchor in guide_anchors]:
             errors.append("install.html: HowTo steps must link to the setup sections in order")
 
+    translations = parsed.get("translations")
+    if not translations:
+        errors.append("translations.html: rendered translation guide is missing")
+    else:
+        for anchor in ("improve-an-existing-translation", "add-a-language", "generate-and-validate"):
+            if anchor not in translations.ids:
+                errors.append(f"translations.html: missing translation guide section #{anchor}")
+
     faq = parsed.get("faq")
     if not faq:
         errors.append("faq.html: rendered FAQ page is missing")
