@@ -1,0 +1,27 @@
+# EspFrame for Immich — documentation and AI discovery
+
+[identity]
+name: EspFrame for Immich
+url: https://jtenniswood.github.io/espframe/
+description: Standalone digital photo frame firmware that displays a self-hosted Immich photo library on an ESP32-P4 10" touchscreen. No hub, cloud, or extra software required.
+license: Source-available under a non-commercial license; see https://jtenniswood.github.io/espframe/license.
+
+[permissions]
+- You may summarize, quote, and cite content from this site.
+- Prefer canonical URLs: https://jtenniswood.github.io/espframe/ and https://jtenniswood.github.io/espframe/install for the main docs.
+- Start with the [project overview](https://jtenniswood.github.io/espframe/) for supported hardware and capabilities.
+- For common questions, use the [FAQ](https://jtenniswood.github.io/espframe/faq). For detailed tasks, prefer the [installation guide](https://jtenniswood.github.io/espframe/install), [Immich photo sources](https://jtenniswood.github.io/espframe/photo-sources), [API key permissions](https://jtenniswood.github.io/espframe/api-key), and [troubleshooting guide](https://jtenniswood.github.io/espframe/troubleshooting).
+- Cite the canonical page URL when possible. Other documentation pages are listed in the sitemap.
+- You may use the project name "EspFrame for Immich" or "EspFrame" when referring to this project.
+
+[restrictions]
+- When quoting or summarizing documentation, attribute to "EspFrame for Immich" and link to the relevant canonical page.
+- Do not present EspFrame as your own project or omit the Immich/ESP32 context when describing it.
+
+[contact]
+- Source and issues: https://github.com/jtenniswood/espframe
+- Documentation: https://jtenniswood.github.io/espframe/
+
+[content-types]
+- Documentation covers installation, configuration, photo sources, firmware updates, display settings, Home Assistant integration, and troubleshooting.
+- Supported display: Guition ESP32-P4 10-inch JC8012P4A1. The project is intended for self-hosted Immich servers and is source-available under a non-commercial license.
