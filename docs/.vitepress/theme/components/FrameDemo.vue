@@ -40,6 +40,7 @@ const asleep = ref(false)
 const clock = ref('')
 const announcement = ref('')
 const screenVisible = ref(false)
+const photosReady = ref(false)
 const pageVisible = ref(false)
 const reducedMotion = ref(false)
 const keyboardFocused = ref(false)
@@ -74,8 +75,13 @@ function photoIndex(offset: number) {
 }
 
 function photoSrcset(src: string) {
-  const smaller = src.replace(/\.webp$/, '-800.webp')
-  return `${withBase(smaller)} 800w, ${withBase(src)} 1280w`
+  const stem = src.slice(0, -'.webp'.length)
+  const candidates: [string, number][] = [
+    [stem + '-480.webp', 480],
+    [stem + '-800.webp', 800],
+    [src, 1280],
+  ]
+  return candidates.map(([path, width]) => withBase(path) + ' ' + width + 'w').join(', ')
 }
 
 function move(direction: number) {
@@ -121,7 +127,8 @@ watch([canAutoSwipe, swipePreview, index], ([allowed, state], _, onCleanup) => {
 })
 
 let clockTimer: number
-let observer: IntersectionObserver
+let observer: IntersectionObserver | undefined
+let preloadObserver: IntersectionObserver | undefined
 let motionPreference: MediaQueryList
 let dragAnimation: Animation | undefined
 
@@ -146,10 +153,22 @@ onMounted(() => {
   motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
   updateMotionPreference()
   motionPreference.addEventListener('change', updateMotionPreference)
+  if (!screen.value || !('IntersectionObserver' in window)) {
+    photosReady.value = true
+    return
+  }
+
+  preloadObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return
+    photosReady.value = true
+    observer.disconnect()
+  }, { rootMargin: '350px' })
+  preloadObserver.observe(screen.value)
+
   observer = new IntersectionObserver(([entry]) => {
     screenVisible.value = entry.isIntersecting
   })
-  if (screen.value) observer.observe(screen.value)
+  observer.observe(screen.value)
 })
 
 onUnmounted(() => {
@@ -157,7 +176,8 @@ onUnmounted(() => {
   window.clearInterval(clockTimer)
   document.removeEventListener('visibilitychange', updateVisibility)
   motionPreference.removeEventListener('change', updateMotionPreference)
-  observer.disconnect()
+  observer?.disconnect()
+  preloadObserver?.disconnect()
 })
 
 let lastTap: { x: number; y: number; time: number } | null = null
@@ -290,7 +310,7 @@ function activateScreen(event: MouseEvent) {
             @contextmenu.prevent
             @click="activateScreen"
           >
-            <template v-if="!asleep">
+            <template v-if="!asleep && photosReady">
               <span
                 ref="track"
                 class="frame-demo__slides"
@@ -311,7 +331,7 @@ function activateScreen(event: MouseEvent) {
                   :alt="slide.offset === 0 ? slide.photo.alt : ''"
                   width="1280"
                   height="800"
-                  :loading="slide.offset === 0 ? 'lazy' : 'eager'"
+                  decoding="async"
                   draggable="false"
                   @load="startSwipePreview"
                   @error="startSwipePreview"
@@ -334,7 +354,7 @@ function activateScreen(event: MouseEvent) {
                 @animationend="finishSwipePreview"
               >
             </template>
-            <span v-else class="frame-demo__wake">Tap to wake</span>
+            <span v-else-if="asleep" class="frame-demo__wake">Tap to wake</span>
           </button>
         </div>
       </div>

@@ -73,6 +73,13 @@ export default defineConfig({
   ],
 
   async buildEnd({ outDir }) {
+    // The homepage needs only a small icon sheet. Avoid a separate render-blocking request.
+    const homeFile = join(outDir, 'index.html')
+    const home = await readFile(homeFile, 'utf8')
+    const icons = await readFile(join(outDir, 'vp-icons.css'), 'utf8')
+    const iconLink = '<link rel="preload stylesheet" href="' + base + 'vp-icons.css" as="style">'
+    await writeFile(homeFile, home.replace(iconLink, () => '<style>' + icons + '</style>'))
+
     const discoveryFile = join(outDir, 'ai.txt')
     const discovery = await readFile(discoveryFile, 'utf8')
     await writeFile(discoveryFile, discovery.replaceAll(firmwareSite, hostname))
