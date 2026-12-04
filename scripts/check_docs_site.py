@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import html.parser
 import json
+import os
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -13,8 +14,9 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "docs/.vitepress/dist"
-BASE_URL = "https://jtenniswood.github.io/espframe/"
-BASE_PATH = "/espframe"
+CUSTOM_SITE_URL = os.environ.get("DOCS_SITE_URL")
+BASE_URL = CUSTOM_SITE_URL or "https://jtenniswood.github.io/espframe/"
+BASE_PATH = urlsplit(CUSTOM_SITE_URL).path if CUSTOM_SITE_URL else "/"
 NON_SEARCHABLE = {
     "repository-governance",
     "source-ownership",
@@ -173,10 +175,11 @@ def main() -> int:
             path = unquote(target.path)
             if not path:
                 target_slug = slug
-            elif path == BASE_PATH or path == BASE_PATH + "/":
-                target_slug = ""
-            elif path.startswith(BASE_PATH + "/"):
-                target_slug = path[len(BASE_PATH) + 1:].strip("/")
+            elif path.startswith(BASE_PATH):
+                target_slug = path.removeprefix(BASE_PATH).strip("/")
+            elif path.startswith("/"):
+                errors.append(f"{source}: internal link escapes the published path: {href}")
+                continue
             else:
                 continue
             if target_slug in pages:
@@ -201,7 +204,7 @@ def main() -> int:
             errors.append("index.html: header links must match the docs navigation")
         if home.nav_links.get("sidebar-aria-label"):
             errors.append("index.html: the marketing homepage should use the full page width")
-        if guide is None or f"{BASE_PATH}/" not in guide.nav_links.get("sidebar-aria-label", []):
+        if guide is None or BASE_PATH not in guide.nav_links.get("sidebar-aria-label", []):
             errors.append("install.html: the docs sidebar must link back to the homepage")
 
     if guide:
@@ -231,13 +234,14 @@ def main() -> int:
     ai_txt = DIST / "ai.txt"
     if not ai_txt.is_file() or not ai_txt.read_text(encoding="utf-8").strip():
         errors.append("ai.txt: missing or empty AI discovery file")
-    elif "https://jtenniswood.github.io/espframe/faq" not in ai_txt.read_text(encoding="utf-8"):
+    elif f"{BASE_URL}faq" not in ai_txt.read_text(encoding="utf-8"):
         errors.append("ai.txt: missing FAQ discovery link")
-    if (DIST / "robots.txt").exists():
-        errors.append("robots.txt: remove project-path policy; publish the host-root template separately")
-    robots_template = ROOT / "docs/.vitepress/hosting/robots.txt"
-    if not robots_template.is_file() or "Sitemap: https://jtenniswood.github.io/espframe/sitemap.xml" not in robots_template.read_text(encoding="utf-8"):
-        errors.append("host-root robots template is missing or has no project sitemap")
+    robots = DIST / "robots.txt"
+    if CUSTOM_SITE_URL and BASE_PATH == "/":
+        if not robots.is_file() or f"Sitemap: {BASE_URL}sitemap.xml" not in robots.read_text(encoding="utf-8"):
+            errors.append("robots.txt: missing custom-domain sitemap")
+    elif robots.exists():
+        errors.append("robots.txt: expected only for a site at the host root")
 
     if errors:
         print("Docs discovery check failed:")

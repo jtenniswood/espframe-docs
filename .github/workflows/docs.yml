@@ -1,0 +1,29 @@
+name: Docs CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - target: default
+            site_url: ''
+          - target: GitHub Pages project path
+            site_url: https://jtenniswood.github.io/espframe-docs/
+          - target: custom domain
+            site_url: https://docs.example.com/
+    env:
+      DOCS_SITE_URL: ${{ matrix.site_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:pr

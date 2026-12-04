@@ -5,7 +5,13 @@ description: Check, install, automate, and roll back EspFrame and Wi-Fi firmware
 
 # EspFrame Firmware Updates
 
-OTA and HTTP updates come from GitHub Pages. The original panel checks `https://jtenniswood.github.io/espframe/firmware/manifest.json`; the new panel checks `https://jtenniswood.github.io/espframe/firmware/jc8012p4a1-v2/manifest.json`. Open the device web UI at `http://<device-ip>/`, choose **Device**, then expand **Firmware** in the **System** section to manage display and Wi-Fi firmware. The same update entities remain available in Home Assistant.
+OTA and HTTP updates come from GitHub Pages. Each display revision checks its own manifest on the existing firmware host.
+
+- V1 is at `https://jtenniswood.github.io/espframe/firmware/manifest.json`.
+- V2 is at `https://jtenniswood.github.io/espframe/firmware/jc8012p4a1-v2/manifest.json`.
+- V3 is at `https://jtenniswood.github.io/espframe/firmware/jc8012p4a1-v3/manifest.json`.
+
+Open the device web UI at `http://<device-ip>/`, choose **Device**, then expand **Firmware** in the **System** section to manage display and Wi-Fi firmware. The same update entities remain available in Home Assistant.
 
 During OTA updates, EspFrame keeps the current backlight state while the update starts. If Home Assistant or the screen sleep control had already turned the display off, the screen stays off after the update reboot until it is woken again.
 
