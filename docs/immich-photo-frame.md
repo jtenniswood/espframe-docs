@@ -10,7 +10,7 @@ if (typeof window !== 'undefined') {
     '#privacy-model': 'privacy',
     '#related-guides': 'get-started',
   };
-  const target = new URL('/espframe/', window.location.origin);
+  const target = new URL('/', window.location.origin);
   const legacyHash = window.location.hash;
   const section = legacyAnchors[legacyHash] || legacyHash.slice(1);
   if (section) target.hash = section;

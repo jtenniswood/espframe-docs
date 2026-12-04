@@ -17,14 +17,24 @@ const { ESP32P4ROM } = loaded.exports;
 async function checkPreservingManifest() {
   const compiled = buildSync({
     stdin: {
-      contents: "export { preservingManifestUrl } from './docs/.vitepress/theme/usb-installer';",
+      contents: [
+        "export { preservingManifestUrl } from './docs/.vitepress/theme/usb-installer';",
+        "export { firmwareManifests, projectRepository, projectRepositoryApi } from './docs/.vitepress/project-links';",
+      ].join('\n'),
       resolveDir: resolve(__dirname, '..'),
     },
     bundle: true, platform: 'node', format: 'cjs', write: false,
   });
   const loaded = { exports: {} };
   new Function('module', 'exports', compiled.outputFiles[0].text)(loaded, loaded.exports);
-  const { preservingManifestUrl } = loaded.exports;
+  const { preservingManifestUrl, firmwareManifests, projectRepository, projectRepositoryApi } = loaded.exports;
+  assert.deepEqual(firmwareManifests, {
+    v1: 'https://jtenniswood.github.io/espframe/firmware/manifest.json',
+    v2: 'https://jtenniswood.github.io/espframe/firmware/jc8012p4a1-v2/manifest.json',
+    v3: 'https://jtenniswood.github.io/espframe/firmware/jc8012p4a1-v3/manifest.json',
+  });
+  assert.equal(projectRepository, 'https://github.com/jtenniswood/espframe');
+  assert.equal(projectRepositoryApi, 'https://api.github.com/repos/jtenniswood/espframe');
   const olderManifest = {
     name: 'Espframe V2',
     version: 'v1.17.3',
@@ -35,7 +45,7 @@ async function checkPreservingManifest() {
       ota: { path: 'immich-frame-v2.ota.bin', md5: 'example' },
     }],
   };
-  const source = 'https://firmware.example/espframe/firmware/jc8012p4a1-v2/manifest.json';
+  const source = firmwareManifests.v2;
   const url = preservingManifestUrl(olderManifest, source);
   const manifest = await (await fetch(url)).json();
   assert.deepEqual(manifest, {
@@ -43,7 +53,7 @@ async function checkPreservingManifest() {
     new_install_prompt_erase: true,
     builds: [{
       ...olderManifest.builds[0],
-      parts: [{ path: 'https://firmware.example/espframe/firmware/jc8012p4a1-v2/immich-frame-v2.factory.bin', offset: 0 }],
+      parts: [{ path: 'https://jtenniswood.github.io/espframe/firmware/jc8012p4a1-v2/immich-frame-v2.factory.bin', offset: 0 }],
     }],
   });
   assert.equal(olderManifest.new_install_prompt_erase, undefined);

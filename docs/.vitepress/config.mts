@@ -1,12 +1,22 @@
+import { readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
+import { firmwareSite, projectRepository } from './project-links'
 import { addDiscoveryMetadata, includeInSitemap } from './discovery'
 
-const hostname = 'https://jtenniswood.github.io/espframe/'
+const siteUrl = process.env.DOCS_SITE_URL
+const hostname = siteUrl || firmwareSite
+if (siteUrl) {
+  const url = new URL(siteUrl)
+  if (url.protocol !== 'https:' || siteUrl !== `${url.origin}/`) {
+    throw new Error('DOCS_SITE_URL must be an HTTPS origin ending in /')
+  }
+}
 
 export default defineConfig({
   title: 'EspFrame for Immich',
   description: 'Standalone Immich-powered digital photo frame on ESP32-P4',
-  base: '/espframe/',
+  base: '/',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,
@@ -23,7 +33,7 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/espframe/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
     ['meta', { property: 'og:site_name', content: 'EspFrame for Immich' }],
@@ -62,6 +72,15 @@ export default defineConfig({
       ],
     })],
   ],
+
+  async buildEnd({ outDir }) {
+    const discoveryFile = join(outDir, 'ai.txt')
+    const discovery = await readFile(discoveryFile, 'utf8')
+    await writeFile(discoveryFile, discovery.replaceAll(firmwareSite, hostname))
+    if (siteUrl) {
+      await writeFile(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${hostname}sitemap.xml\n`)
+    }
+  },
 
   transformPageData(pageData) {
     addDiscoveryMetadata(pageData)
@@ -147,7 +166,7 @@ export default defineConfig({
     nav: [
       { text: 'Install', link: '/install' },
       { text: 'FAQ', link: '/faq' },
-      { text: 'GitHub', link: 'https://github.com/jtenniswood/espframe' },
+      { text: 'GitHub', link: projectRepository },
     ],
 
     sidebar: [
@@ -210,7 +229,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/jtenniswood/espframe' },
+      { icon: 'github', link: projectRepository },
     ],
 
     search: {

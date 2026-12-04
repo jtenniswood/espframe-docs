@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { projectRepository, projectRepositoryApi } from '../../project-links'
 
-const repoUrl = 'https://github.com/jtenniswood/espframe'
 const stars = ref(null)
 const starLabel = computed(() => {
   if (stars.value == null) return '…'
@@ -10,7 +10,7 @@ const starLabel = computed(() => {
 
 onMounted(async () => {
   try {
-    const response = await fetch('https://api.github.com/repos/jtenniswood/espframe', {
+    const response = await fetch(projectRepositoryApi, {
       headers: { Accept: 'application/vnd.github+json' },
     })
     if (!response.ok) return
@@ -25,7 +25,7 @@ onMounted(async () => {
 <template>
   <a
     class="github-stars"
-    :href="repoUrl"
+    :href="projectRepository"
     target="_blank"
     rel="noopener"
     aria-label="Star EspFrame on GitHub"

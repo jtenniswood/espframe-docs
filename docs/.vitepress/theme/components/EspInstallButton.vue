@@ -40,6 +40,7 @@
 
 <script setup>
 import { computed, ref, onMounted, watch } from 'vue'
+import { firmwareManifests } from '../../project-links'
 import { loadUsbInstaller, preservingManifestUrl } from '../usb-installer'
 
 const devices = [
@@ -47,20 +48,20 @@ const devices = [
     id: 'immich-frame',
     label: 'V1 — Original panel',
     identification: 'Choose this if the ESP32-P4 chip is not v3.x and the four-digit number on the rear case is 2627 or lower. The case may not say “V1.”',
-    manifest: './firmware/manifest.json',
+    manifest: firmwareManifests.v1,
   },
   {
     id: 'immich-frame-v2',
     label: 'V2 — New panel',
     identification: 'Choose this if the ESP32-P4 chip is not v3.x and the four-digit number on the rear case is 2628 or higher. The case may not say “V2.”',
-    manifest: './firmware/jc8012p4a1-v2/manifest.json',
+    manifest: firmwareManifests.v2,
     requirePublishedManifest: true,
   },
   {
     id: 'immich-frame-v3',
     label: 'V3 — Production silicon',
     identification: 'Choose this when the chip revision is ESP32-P4 v3.x. This chip check takes priority over the rear-case number.',
-    manifest: './firmware/jc8012p4a1-v3/manifest.json',
+    manifest: firmwareManifests.v3,
     requirePublishedManifest: true,
   },
 ]
