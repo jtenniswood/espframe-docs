@@ -36,6 +36,9 @@ The first successful photo refresh replaces the card.
 Use **Slideshow Interval**, **Pause**, and **Next Photo** in the browser to
 control playback. The default interval is 15 minutes. The frame queues a next
 photo request until at least three minutes have elapsed since the last refresh.
+The **Frequency** card shows when the frame is fetching a photo or sending it
+to the panel. If the frame reports a photo or panel update problem, check the
+status there while troubleshooting.
 
 Use [Filters](/photo-sources) to choose albums, people, tags, or an orientation.
 **Memories** shows On This Day photos from Immich. Its optional fallback
