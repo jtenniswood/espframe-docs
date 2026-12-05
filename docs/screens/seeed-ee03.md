@@ -22,3 +22,12 @@ Look for 16 bands from black to white and a thin border with one to four marks c
 ## Using the photo frame
 
 Full grayscale refreshes can flash while the panel changes photos. The frame keeps the previous image displayed between refreshes. From a browser, enter your Immich server URL and a key created with the [Immich API key guide](/api-key).
+
+Use **Slideshow Interval**, **Pause**, and **Next Photo** in the browser to
+control playback. The default interval is 15 minutes. The frame queues a next
+photo request until at least three minutes have elapsed since the last refresh.
+
+The EE03 settings omit backlight brightness, colour temperature, transitions,
+live clocks, and other controls designed for the Guition LCD. The EE03 can
+restore connection and playback settings from an Espframe backup. A restored
+slideshow interval below three minutes is set to three minutes.
