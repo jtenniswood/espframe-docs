@@ -20,7 +20,7 @@ Follow these steps to get your first Immich photo on the frame. Already have the
 
 Order the **10.1-inch Guition ESP32-P4 JC8012P4A1** touchscreen. For a desk or shelf, you can also [print a stand](https://makerworld.com/en/models/2490049-guition-p4-10inch-screen-stand#profileId-2736046).
 
-<VPButton class="buy-screen-button" text="Buy on AliExpress" href="https://s.click.aliexpress.com/e/_c3KMTQsB" />
+<VPButton class="buy-screen-button" text="Buy on AliExpress" href="https://s.click.aliexpress.com/e/_c3W5rWxB" />
 
 <img class="setup-photo" src="/espframe.png" alt="EspFrame displaying Immich photos on a Guition ESP32-P4 touchscreen" width="1024" height="828" loading="lazy" />
 
