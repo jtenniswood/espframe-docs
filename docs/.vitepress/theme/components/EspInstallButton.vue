@@ -65,9 +65,9 @@ const devices = [
     requirePublishedManifest: true,
   },
   {
-    id: 'xiao-esp32-s3-plus-waveshare-75-v2',
-    label: 'XIAO ESP32-S3 Plus with e-paper',
-    identification: 'Choose this for the wired Waveshare 7.5-inch V2 black-and-white SPI display (800 × 480).',
+    id: 'seeed-ee03',
+    label: 'Seeed EE03 with 10.3-inch e-paper',
+    identification: 'Choose this for the Seeed EE03 carrier with its 10.3-inch, 1872 × 1404 grayscale panel.',
     manifest: firmwareManifests.xiaoEpaper,
     chipFamily: 'ESP32-S3',
     requirePublishedManifest: true,
