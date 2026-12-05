@@ -13,6 +13,11 @@ The EE03 pairs a XIAO ESP32-S3 Plus with a 10.3-inch, 1872 × 1404 monochrome pa
 
 Disconnect USB power before inserting the panel ribbon. Follow Seeed's instructions for the latch and ribbon orientation, then connect USB to the EE03. The stock EE03 has the controller and signal routing onboard.
 
+The firmware uses the EE03 preset of 1400 mV for VCOM. Before running the
+panel test, compare it with the magnitude of the value printed on the panel
+ribbon. For a different value, build the EE03 firmware with
+`ee03_panel_vcom_mv` set to that value in millivolts.
+
 ## Check the grayscale test pattern
 
 Use the EE03 panel-test firmware and join the **Espframe EE03 Panel Test** setup network. Connect the board to Wi-Fi, open its device page, and press **Refresh Grayscale Test**.
@@ -22,6 +27,11 @@ Look for 16 bands from black to white and a thin border with one to four marks c
 ## Using the photo frame
 
 Full grayscale refreshes can flash while the panel changes photos. The frame keeps the previous image displayed between refreshes. From a browser, enter your Immich server URL and a key created with the [Immich API key guide](/api-key).
+
+On first boot, the panel displays a setup card. If the frame still needs Wi-Fi,
+join the network named on the card and follow the captive setup page. If the
+frame is already connected, open the address on the card to configure Immich.
+The first successful photo refresh replaces the card.
 
 Use **Slideshow Interval**, **Pause**, and **Next Photo** in the browser to
 control playback. The default interval is 15 minutes. The frame queues a next
