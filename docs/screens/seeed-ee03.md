@@ -27,6 +27,10 @@ Use **Slideshow Interval**, **Pause**, and **Next Photo** in the browser to
 control playback. The default interval is 15 minutes. The frame queues a next
 photo request until at least three minutes have elapsed since the last refresh.
 
+Use [Filters](/photo-sources) to choose albums, people, tags, or an orientation.
+**Memories** shows On This Day photos from Immich. Its optional fallback
+returns to the general library when a memory is unavailable.
+
 The EE03 settings omit backlight brightness, colour temperature, transitions,
 live clocks, and other controls designed for the Guition LCD. The EE03 can
 restore connection and playback settings from an Espframe backup. A restored
