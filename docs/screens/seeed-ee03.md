@@ -24,6 +24,11 @@ Use the EE03 panel-test firmware and join the **Espframe EE03 Panel Test** setup
 
 Look for 16 bands from black to white and a thin border with one to four marks clockwise from the top left. The next refresh reverses the order of the bands. Record the panel's orientation, the visible gray steps, and the time it takes to finish refreshing. Check the panel ribbon and its printed VCOM value if grayscale appears uneven.
 
+The USB serial log reports how long the driver took to send the update. Time
+the visible refresh separately. To test controller sleep, build the panel-test
+firmware with `ee03_bench_sleep` set to `true`. Run two refreshes at least
+three minutes apart and check that both gradients render.
+
 ## Using the photo frame
 
 Full grayscale refreshes can flash while the panel changes photos. The frame keeps the previous image displayed between refreshes. From a browser, enter your Immich server URL and a key created with the [Immich API key guide](/api-key).
