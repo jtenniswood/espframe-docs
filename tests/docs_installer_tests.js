@@ -18,7 +18,7 @@ async function checkPreservingManifest() {
   const compiled = buildSync({
     stdin: {
       contents: [
-        "export { preservingManifestUrl } from './docs/.vitepress/theme/usb-installer';",
+        "export { hasFactoryBuild, preservingManifestUrl } from './docs/.vitepress/theme/usb-installer';",
         "export { firmwareManifests, projectRepository, projectRepositoryApi } from './docs/.vitepress/project-links';",
       ].join('\n'),
       resolveDir: resolve(__dirname, '..'),
@@ -27,11 +27,12 @@ async function checkPreservingManifest() {
   });
   const loaded = { exports: {} };
   new Function('module', 'exports', compiled.outputFiles[0].text)(loaded, loaded.exports);
-  const { preservingManifestUrl, firmwareManifests, projectRepository, projectRepositoryApi } = loaded.exports;
+  const { hasFactoryBuild, preservingManifestUrl, firmwareManifests, projectRepository, projectRepositoryApi } = loaded.exports;
   assert.deepEqual(firmwareManifests, {
     v1: 'https://jtenniswood.github.io/espframe/firmware/manifest.json',
     v2: 'https://jtenniswood.github.io/espframe/firmware/jc8012p4a1-v2/manifest.json',
     v3: 'https://jtenniswood.github.io/espframe/firmware/jc8012p4a1-v3/manifest.json',
+    xiaoEpaper: 'https://jtenniswood.github.io/espframe/firmware/seeed-ee03/manifest.json',
   });
   assert.equal(projectRepository, 'https://github.com/jtenniswood/espframe');
   assert.equal(projectRepositoryApi, 'https://api.github.com/repos/jtenniswood/espframe');
@@ -45,6 +46,23 @@ async function checkPreservingManifest() {
       ota: { path: 'immich-frame-v2.ota.bin', md5: 'example' },
     }],
   };
+  assert.equal(hasFactoryBuild(olderManifest, 'ESP32-S3'), false);
+  assert.equal(hasFactoryBuild(null, 'ESP32-S3'), false);
+  assert.equal(hasFactoryBuild({ builds: [{ chipFamily: 'ESP32-S3', parts: [] }] }, 'ESP32-S3'), false);
+  const xiaoManifest = {
+    name: 'Espframe EE03',
+    version: 'v1.0.0',
+    builds: [{
+      chipFamily: 'ESP32-S3',
+      parts: [{ path: 'seeed-ee03.factory.bin', offset: 0 }],
+    }],
+  };
+  assert.equal(hasFactoryBuild(xiaoManifest, 'ESP32-S3'), true);
+  assert.equal(hasFactoryBuild({ builds: [...xiaoManifest.builds, ...olderManifest.builds] }, 'ESP32-S3'), false);
+  const xiao = await (await fetch(preservingManifestUrl(xiaoManifest, firmwareManifests.xiaoEpaper))).json();
+  assert.equal(xiao.builds[0].chipFamily, 'ESP32-S3');
+  assert.equal(xiao.builds[0].parts[0].path,
+    'https://jtenniswood.github.io/espframe/firmware/seeed-ee03/seeed-ee03.factory.bin');
   const source = firmwareManifests.v2;
   const url = preservingManifestUrl(olderManifest, source);
   const manifest = await (await fetch(url)).json();
