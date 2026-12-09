@@ -38,6 +38,8 @@ class PageParser(html.parser.HTMLParser):
         self.meta: dict[str, str] = {}
         self.ids: set[str] = set()
         self.links: list[str] = []
+        self.main_links: set[str] = set()
+        self.in_main = False
         self.nav_links: dict[str, list[str]] = {}
         self.nav_label: str | None = None
         self.hero_image: dict[str, str | None] = {}
@@ -50,6 +52,8 @@ class PageParser(html.parser.HTMLParser):
             self.in_title = True
         if attrs_dict.get("id"):
             self.ids.add(attrs_dict["id"] or "")
+        if tag == "main":
+            self.in_main = True
         if tag == "nav":
             self.nav_label = attrs_dict.get("aria-labelledby")
             if self.nav_label:
@@ -58,10 +62,13 @@ class PageParser(html.parser.HTMLParser):
         if link_attribute and attrs_dict.get(link_attribute):
             href = attrs_dict[link_attribute] or ""
             self.links.append(href)
+            if tag == "a" and self.in_main:
+                self.main_links.add(href)
             if tag == "a" and self.nav_label:
                 self.nav_links[self.nav_label].append(href)
-        if tag == "img" and "frame-home__hardware-photo" in (attrs_dict.get("class") or "").split():
-            self.hero_image = attrs_dict
+        if tag == "img":
+            if "frame-home__hardware-photo" in (attrs_dict.get("class") or "").split():
+                self.hero_image = attrs_dict
             for candidate in (attrs_dict.get("srcset") or "").split(","):
                 parts = candidate.split()
                 if parts:
@@ -82,6 +89,8 @@ class PageParser(html.parser.HTMLParser):
             self.script_data = ""
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "main":
+            self.in_main = False
         if tag == "nav":
             self.nav_label = None
         if tag == "title":
@@ -101,6 +110,10 @@ class PageParser(html.parser.HTMLParser):
             self.script_data += data
         else:
             self.visible_text += data
+
+
+def purchase_links(page: PageParser) -> set[str]:
+    return {link for link in page.main_links if urlsplit(link).hostname == "s.click.aliexpress.com"}
 
 
 def page_slug(path: Path) -> str:
@@ -205,6 +218,9 @@ def main() -> int:
         for anchor in ("demo", "get-started", "what-you-need", "where-to-buy", "privacy", "faq"):
             if anchor not in home.ids:
                 errors.append(f"index.html: missing homepage anchor #{anchor}")
+        for href in ("#demo", "#where-to-buy", BASE_PATH + "screens", BASE_PATH + "install", BASE_PATH + "api-key"):
+            if href not in home.main_links:
+                errors.append(f"index.html: missing homepage action {href}")
         if not home.hero_image.get("srcset") or home.hero_image.get("fetchpriority") != "high":
             errors.append("index.html: the homepage hero needs responsive sources and high fetch priority")
         nav_label = "main-nav-aria-label"
@@ -215,6 +231,14 @@ def main() -> int:
             errors.append("index.html: the marketing homepage should use the full page width")
         if guide is None or BASE_PATH not in guide.nav_links.get("sidebar-aria-label", []):
             errors.append("install.html: the docs sidebar must link back to the homepage")
+
+    screens = parsed.get("screens")
+    if screens and home and guide:
+        stores = purchase_links(screens)
+        if len(stores) < 2 or purchase_links(home) != stores or purchase_links(guide) != stores:
+            errors.append("Home, buying guide, and installer must share the international and US display links")
+        if BASE_PATH + "install#steps" not in screens.main_links:
+            errors.append("screens.html: missing direct link to the installer")
 
     if guide:
         guide_anchors = ("buy-the-screen", "steps", "connect-to-wifi", "connect-to-immich")

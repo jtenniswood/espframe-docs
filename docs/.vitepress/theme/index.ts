@@ -1,5 +1,4 @@
 import { h } from 'vue'
-import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import EspInstallButton from './components/EspInstallButton.vue'
 import GitHubStars from './components/GitHubStars.vue'
@@ -10,10 +9,9 @@ export default {
   extends: DefaultTheme,
   Layout: {
     setup() {
-      const { frontmatter } = useData()
       return () => h(DefaultTheme.Layout, null, {
         'nav-bar-content-after': () => h(GitHubStars),
-        'layout-bottom': () => frontmatter.value.marketingHome ? null : h(SupportButton),
+        'doc-footer-before': () => h(SupportButton),
       })
     },
   },

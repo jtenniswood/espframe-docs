@@ -3,7 +3,7 @@
 [identity]
 name: EspFrame for Immich
 url: https://jtenniswood.github.io/espframe/
-description: Standalone digital photo frame firmware that displays a self-hosted Immich photo library on an ESP32-P4 10" touchscreen. No hub, cloud, or extra software required.
+description: EspFrame turns a 10.1-inch Guition ESP32-P4 touchscreen into a digital photo frame that reads photos directly from your Immich server.
 license: Source-available under a non-commercial license; see https://jtenniswood.github.io/espframe/license.
 
 [permissions]
@@ -24,4 +24,4 @@ license: Source-available under a non-commercial license; see https://jtenniswoo
 
 [content-types]
 - Documentation covers installation, configuration, photo sources, firmware updates, display settings, Home Assistant integration, and troubleshooting.
-- Supported display: Guition ESP32-P4 10-inch JC8012P4A1. The project is intended for self-hosted Immich servers and is source-available under a non-commercial license.
+- Supported display: [10.1-inch Guition ESP32-P4 JC8012P4A1](https://jtenniswood.github.io/espframe/screens). The project is intended for self-hosted Immich servers and is source-available under a non-commercial license.

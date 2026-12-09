@@ -1,9 +1,10 @@
 ---
-title: Getting Started with EspFrame
-description: Buy the supported Guition touchscreen, install EspFrame from your browser, and connect your frame to WiFi and Immich.
+title: Install EspFrame on a Guition ESP32-P4 Touchscreen
+description: Install EspFrame in desktop Chrome or Edge, connect the Guition JC8012P4A1 to Wi-Fi, and show your first photo from Immich.
 ---
 
 <script setup>
+import FramePhoto from './.vitepress/theme/components/FramePhoto.vue'
 import { VPButton } from 'vitepress/theme'
 </script>
 
@@ -12,24 +13,26 @@ import { VPButton } from 'vitepress/theme'
 
 # Getting started with EspFrame
 
-Follow these steps to get your first Immich photo on the frame. Already have the display? [Go to the installer](#steps).
+Already have a Guition JC8012P4A1? [Go straight to the browser installer](#steps).
+
+<span id="what-you-ll-need"></span>
+
+Before you start, have a **USB-C data cable** and **Chrome or Edge on a desktop computer** ready. To show your first photo, you’ll need your Wi-Fi password, Immich server URL, and a [read-only Immich API key](/api-key).
 
 <span id="supported-display"></span>
 
 ## 1. Buy the screen {#buy-the-screen}
 
-Order the **10.1-inch Guition ESP32-P4 JC8012P4A1** touchscreen. For a desk or shelf, you can also [print a stand](https://makerworld.com/en/models/2490049-guition-p4-10inch-screen-stand#profileId-2736046).
+Check the listing for the [10.1-inch Guition ESP32-P4 JC8012P4A1](/screens) touchscreen. For a desk or shelf, you can also [print a stand](https://makerworld.com/en/models/2490049-guition-p4-10inch-screen-stand#profileId-2736046).
 
 <div class="buy-screen-buttons">
   <VPButton class="buy-screen-button" text="Buy on AliExpress" href="https://s.click.aliexpress.com/e/_c3W5rWxB" />
   <VPButton class="buy-screen-button" text="Buy on AliExpress (US)" href="https://s.click.aliexpress.com/e/_c3YkE2a9" />
 </div>
 
-<img class="setup-photo" src="/espframe.png" alt="EspFrame displaying Immich photos on a Guition ESP32-P4 touchscreen" width="1024" height="828" loading="lazy" />
+<FramePhoto class="setup-photo" sizes="(max-width: 560px) calc(100vw - 48px), 512px" loading="lazy" />
 
 ## 2. Install the firmware {#steps}
-
-<span id="what-you-ll-need"></span>
 
 <span id="connect-the-display"></span>
 
