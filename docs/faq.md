@@ -5,19 +5,23 @@ description: "Answers to common questions about EspFrame hardware compatibility,
 
 # EspFrame Frequently Asked Questions
 
-Quick answers about the EspFrame Immich photo frame, supported Guition display, setup, privacy, and common issues. Follow each related guide for full instructions.
+Start with the [slideshow demo](/#demo), [find the display](/screens), or [open the installer](/install#steps).
 
 ## What is EspFrame?
 
-EspFrame is source-available, non-commercial firmware that turns a supported Guition ESP32-P4 touchscreen into a digital photo frame for a self-hosted Immich library. It connects directly to your Immich server and shows photos on the display. Read the [project overview](/).
+[EspFrame](/) is firmware that turns a Guition touchscreen into a digital photo frame for your Immich library. It reads photos directly from your server. You can swipe through photos on the frame and change the slideshow from a browser on your phone or computer.
+
+## How much does EspFrame cost?
+
+The firmware is [free for non-commercial use](/license). You supply the display and your own Immich server. EspFrame requires no subscription or extra account.
 
 ## Which display does EspFrame support?
 
-EspFrame supports the 10.1-inch Guition ESP32-P4 JC8012P4A1 display. The [installer](/install#choose-the-correct-panel-firmware) helps you choose the matching firmware.
+Look for the [10.1-inch Guition ESP32-P4 JC8012P4A1](/screens) with a 1280 × 800 display. If you already have one, [identify your hardware revision](/screens/jc8012p4a1#identify-your-revision) before selecting firmware in the [installer](/install#choose-the-correct-panel-firmware).
 
 ## Does EspFrame work on other ESP32 displays?
 
-The documented supported hardware is the Guition ESP32-P4 10-inch JC8012P4A1. Other displays are not listed as supported, so use the documented model when choosing hardware. See [installation requirements](/install#what-you-ll-need).
+The browser installer supports only the Guition JC8012P4A1. Check the full model number before buying, even if the screen size and chip match. See [where to buy](/screens).
 
 ## Do I need Home Assistant to use EspFrame?
 
@@ -33,7 +37,7 @@ You need a supported Guition display, an Immich server, an Immich API key, a USB
 
 ## How do I install EspFrame?
 
-Connect the display to the bottom USB-C port with a data cable, open the installer in desktop Chrome or Edge, select the matching panel firmware, and follow the Wi-Fi and Immich setup steps. Follow [Install EspFrame](/install) or [USB flashing help](/usb-flashing).
+Connect your computer to the display’s bottom USB-C port with a data cable. Open the [installer](/install#steps) in desktop Chrome or Edge, choose your display revision, and follow the Wi-Fi and Immich setup steps. If the port is missing, see [USB flashing help](/usb-flashing).
 
 ## Which browser can flash EspFrame?
 
@@ -41,15 +45,19 @@ The browser installer requires Chrome or Edge on a desktop computer with Web Ser
 
 ## What Immich API key permissions does EspFrame need?
 
-Create a read-only Immich API key and enable the permissions listed in the [EspFrame API key guide](/api-key#recommended-permissions). EspFrame reads photo data and thumbnails; it does not modify or upload photos.
+Create a read-only Immich API key and enable the permissions listed in the [EspFrame API key guide](/api-key#recommended-permissions). EspFrame reads photo data and thumbnails without modifying or uploading your photos.
 
 ## Can I choose which Immich photos appear?
 
-Yes. EspFrame supports photo sources and filters such as all photos, favorites, albums, people, tags, memories, date ranges, locations, ratings, exclusions, and orientation. See [photo sources and filters](/photo-sources).
+Yes. Choose an album or your favorites, or combine [filters for people, tags, dates, and places](/photo-sources). On This Day shows memories from prior years. It ignores your saved filters and can fall back to the full library when no memories are available.
+
+## Can I put a frame in a relative’s home?
+
+Yes. Set up [WireGuard](/wireguard) so the frame can reach your private Immich server from another network. For a family slideshow, choose a shared album and add photos to it in Immich.
 
 ## Are my photos uploaded to a cloud service?
 
-No. EspFrame connects directly to your Immich server. It does not upload photos or require a cloud account, hosted service, or separate bridge service. When EspFrame connects to Immich over your own network, your photos and their details stay there. See the [homepage privacy question](/#privacy).
+EspFrame reads photos directly from your Immich server and does not upload them to an EspFrame cloud service. Use your server’s local address to keep photo traffic on your home network. If you use a remote address, the photos travel over that connection.
 
 ## Can EspFrame connect to Immich over HTTPS?
 
@@ -69,4 +77,4 @@ Yes. The [manual setup guide](/manual-setup) explains how to configure YAML subs
 
 ## Can I use EspFrame commercially?
 
-EspFrame project-owned code and documentation are licensed for non-commercial use. Commercial use needs separate permission from the project owner; third-party components retain their own licenses. Read the [license terms](/license).
+EspFrame project-owned code and documentation are licensed for non-commercial use. Commercial use needs separate permission from the project owner. Third-party components retain their own licenses. Read the [license terms](/license).

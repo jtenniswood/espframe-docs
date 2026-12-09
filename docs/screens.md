@@ -1,26 +1,27 @@
 ---
-title: Where to Buy
-description: Find the supported Guition display, purchase a panel or stand, and continue to the EspFrame installer.
+title: Where to Buy the Guition JC8012P4A1 Display
+description: Find the 10.1-inch Guition ESP32-P4 touchscreen for EspFrame, check your model, and choose the right firmware for your display.
 ---
 
 <span id="choose-a-screen-for-espframe"></span>
 
-# Where to Buy
+# Where to buy the display {#where-to-buy}
 
-EspFrame supports the **10.1-inch Guition JC8012P4A1**: an ESP32-P4 touchscreen with a 1280 × 800 landscape display. Other display models are not currently supported by the ready-to-install firmware.
+EspFrame is firmware you install on a touchscreen. Look for the **Guition JC8012P4A1** with a **10.1-inch, 1280 × 800** display and an **ESP32-P4** chip. Check the full model number in the listing before you order. Other ESP32-P4 screens can look similar.
 
-<span id="buy-and-mount-the-display"></span>
+[Already have the display? Skip to installation](#install-espframe)
 
-| What you need | Link |
-| --- | --- |
-| Guition JC8012P4A1 display | [Buy on AliExpress](https://s.click.aliexpress.com/e/_c3W5rWxB) · [Buy on AliExpress (US)](https://s.click.aliexpress.com/e/_c3YkE2a9) |
-| Printable stand | [Download from MakerWorld](https://makerworld.com/en/models/2490049-guition-p4-10inch-screen-stand#profileId-2736046) |
+## Buy the screen and choose a stand {#buy-and-mount-the-display}
 
-Confirm the model before ordering. The [installation guide](/install) helps you choose the matching firmware and walks you through setup.
+- **Touchscreen** — [Buy on AliExpress](https://s.click.aliexpress.com/e/_c3W5rWxB) or [buy on AliExpress (US)](https://s.click.aliexpress.com/e/_c3YkE2a9).
+- **Optional stand** — [Download the 3D-printable stand from MakerWorld](https://makerworld.com/en/models/2490049-guition-p4-10inch-screen-stand#profileId-2736046) for a desk or shelf.
 
-<span id="install-espframe"></span>
+You’ll also need a USB-C data cable, a computer running Chrome or Edge, and an Immich server the frame can reach over Wi-Fi. The [EspFrame firmware is free for non-commercial use](/license).
 
-Already have the display? **[Install EspFrame](/install)**.
+## Install EspFrame {#install-espframe}
 
 <span id="identify-the-hardware-revision"></span>
-Need help identifying it? [Check your display](/screens/jc8012p4a1#identify-your-revision).
+
+Guition has released several revisions of the JC8012P4A1. [Identify your revision](/screens/jc8012p4a1#identify-your-revision) using the chip revision and rear label so you can pick the matching firmware. If you have a V3, read the [V3 testing notes](/screens/jc8012p4a1-v3) first.
+
+**[Open the browser installer](/install#steps)** to install the firmware, connect to Wi-Fi, and add your Immich library.

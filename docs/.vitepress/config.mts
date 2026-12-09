@@ -4,6 +4,7 @@ import { defineConfig } from 'vitepress'
 import { firmwareSite, projectRepository } from './project-links'
 import { addDiscoveryMetadata, includeInSitemap } from './discovery'
 
+const description = 'EspFrame turns a 10.1-inch Guition ESP32-P4 touchscreen into a digital photo frame that reads photos directly from your Immich server.'
 const siteUrl = process.env.DOCS_SITE_URL
 const hostname = siteUrl || firmwareSite
 const url = new URL(hostname)
@@ -14,7 +15,7 @@ const base = siteUrl ? url.pathname : '/'
 
 export default defineConfig({
   title: 'EspFrame for Immich',
-  description: 'Standalone Immich-powered digital photo frame on ESP32-P4',
+  description,
   base,
   lang: 'en-US',
   cleanUrls: true,
@@ -49,7 +50,7 @@ export default defineConfig({
           '@id': `${hostname}#website`,
           url: hostname,
           name: 'EspFrame for Immich',
-          description: 'Standalone Immich-powered digital photo frame on ESP32-P4. No hub, cloud, or extra software required.',
+          description,
           inLanguage: 'en-US',
         },
         {
@@ -58,7 +59,7 @@ export default defineConfig({
           name: 'EspFrame for Immich',
           applicationCategory: 'MultimediaApplication',
           operatingSystem: 'ESP32',
-          description: 'Standalone Immich-powered digital photo frame on ESP32-P4. Displays your Immich photo library on supported Guition touchscreens over HTTP.',
+          description,
           url: hostname,
           image: `${hostname}espframe.png`,
           author: {
@@ -170,9 +171,9 @@ export default defineConfig({
 
   themeConfig: {
     nav: [
+      { text: 'Where to Buy', link: '/screens' },
       { text: 'Install', link: '/install' },
       { text: 'FAQ', link: '/faq' },
-      { text: 'GitHub', link: projectRepository },
     ],
 
     sidebar: [
@@ -230,7 +231,7 @@ export default defineConfig({
     ],
 
     editLink: {
-      pattern: 'https://github.com/jtenniswood/espframe/edit/main/docs/:path',
+      pattern: 'https://github.com/jtenniswood/espframe-docs/edit/main/docs/:path',
       text: 'Edit this page on GitHub',
     },
 

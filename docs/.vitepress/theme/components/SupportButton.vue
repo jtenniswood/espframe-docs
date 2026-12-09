@@ -5,13 +5,7 @@
     target="_blank"
     rel="noopener"
   >
-    <span>Buy Me A Coffee</span>
-    <img
-      src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
-      alt="Buy Me A Coffee"
-      height="60"
-      style="border-radius:999px;"
-    >
+    Buy Me A Coffee
   </a>
 </template>
 
@@ -38,16 +32,21 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, .15);
 }
 
-.sp-support-btn span {
-  position: absolute;
-}
-
-.sp-support-btn img {
+.sp-support-btn::after {
+  content: '';
   position: absolute;
   inset: 0;
-  width: 217px;
-  height: 60px;
-  display: block;
-  border-radius: 999px;
+  background: url('https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png') center / contain no-repeat;
+}
+
+/* Below the VitePress aside breakpoint, the button would cover guide content. */
+@media (max-width: 1279px) {
+  .sp-support-btn {
+    display: flex;
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    margin: 0 auto 2rem;
+  }
 }
 </style>

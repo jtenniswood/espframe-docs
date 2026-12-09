@@ -4,10 +4,10 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const photos = [
   {
-    src: '/demo-gin-and-woodpile.webp',
-    alt: 'Gin bottles and tasting glasses on the left, a stack of cut logs on the right',
-    location: 'London, United Kingdom',
-    date: 'November 2019',
+    src: '/demo-dog-portraits.webp',
+    alt: 'Two side-by-side portraits of a tan dog wearing a blue collar',
+    location: 'London',
+    date: 'December 2026',
   },
   {
     src: '/demo-colosseum.webp',
@@ -16,10 +16,10 @@ const photos = [
     date: 'October 2019',
   },
   {
-    src: '/demo-dog-portraits.webp',
-    alt: 'Two side-by-side portraits of a tan dog wearing a blue collar',
-    location: 'London',
-    date: 'December 2026',
+    src: '/demo-gin-and-woodpile.webp',
+    alt: 'Gin bottles and tasting glasses on the left, a stack of cut logs on the right',
+    location: 'London, United Kingdom',
+    date: 'November 2019',
   },
   {
     src: '/demo-pebble-beach.webp',
@@ -29,7 +29,7 @@ const photos = [
   },
 ]
 
-const photoSizes = '(min-width: 1020px) 910px, calc(91vw - 14px)'
+const photoSizes = '(max-width: 760px) calc(91vw - 14px), (max-width: 1247px) 49vw, 580px'
 const swipeDelay = 2000
 const dragThreshold = 8
 const swipeThreshold = 36
@@ -44,6 +44,7 @@ const photosReady = ref(false)
 const pageVisible = ref(false)
 const reducedMotion = ref(false)
 const keyboardFocused = ref(false)
+const paused = ref(false)
 const press = ref<{
   id: number
   x: number
@@ -62,7 +63,7 @@ const visiblePhotos = computed(() => (screenVisible.value ? [0, 1, -1] : [0]).ma
 })))
 const canAutoSwipe = computed(() =>
   screenVisible.value && pageVisible.value && !reducedMotion.value &&
-  !keyboardFocused.value && !press.value && !settling.value && !asleep.value
+  !paused.value && !keyboardFocused.value && !press.value && !settling.value && !asleep.value
 )
 const clockFormat = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
@@ -90,6 +91,8 @@ function move(direction: number) {
 }
 
 function moveManually(direction: number) {
+  if (asleep.value || press.value || settling.value) return
+  paused.value = true
   move(direction)
   announcement.value = photo.value.alt
 }
@@ -288,7 +291,23 @@ function activateScreen(event: MouseEvent) {
   <section id="demo" class="frame-demo" tabindex="-1" aria-labelledby="demo-heading">
     <div class="frame-demo__intro">
       <h2 id="demo-heading">Try the slideshow</h2>
-      <p id="frame-gestures">Drag, swipe, or double-tap to change photos. Hold for 3 seconds to sleep.</p>
+      <p id="frame-gestures">Swipe or drag through the sample photos. Double-tap to skip ahead, hold for three seconds to sleep, then tap to wake.</p>
+      <div class="frame-demo__controls" role="group" aria-label="Slideshow controls">
+        <button type="button" aria-label="Previous photo" :disabled="asleep" @click="moveManually(-1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button v-if="!reducedMotion" class="frame-demo__playback" type="button" :disabled="asleep" @click="paused = !paused">
+          {{ paused ? 'Play' : 'Pause' }}
+        </button>
+        <button type="button" aria-label="Next photo" :disabled="asleep" @click="moveManually(1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+      <p class="frame-demo__guides">
+        <a :href="withBase('/touch-controls')">Touch controls</a>
+        <a :href="withBase('/photo-sources#photo-display')">Slideshow settings</a>
+        <a :href="withBase('/photo-sources#metadata')">Photo captions</a>
+      </p>
     </div>
     <div class="frame-demo__display">
       <div class="frame-demo__stage">
