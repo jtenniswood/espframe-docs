@@ -33,6 +33,12 @@ If you do not see the frame on your network:
 - Look again for the setup network named on the display from a phone or laptop.
 - Reboot the frame and wait for the setup screen to appear.
 
+### Change a saved WiFi network
+
+Open **Device → System → Wi-Fi** while the frame is online. Pick a nearby network or choose **Enter a network name** and type it in. Enter the password and select **Save network**. A row of dots represents the saved password. Leave the dots in place to keep the password, type a replacement, or clear the field for an open network. Choose **Restart frame** to apply the change. The frame may get a new IP address on the network it joins.
+
+If the frame cannot connect, it shows the WiFi setup screen and opens the same hotspot used during first-time setup after about 90 seconds. Join the open hotspot named on the screen. Open [the WiFi setup page](http://192.168.4.1) if it does not open automatically, then enter the correct network name and password. Your photo and display settings stay on the frame.
+
 ## Immich Connection Problems
 
 The Immich server URL must include `http://` or `https://`. Local IP addresses and domain names both work, for example:
