@@ -13,7 +13,7 @@ Export your settings to a JSON file and import them back — useful for backups,
 2. Expand the **Backup** card.
 3. Click **Export**. A file named `espframe-config-YYYY-MM-DD.json` downloads to your browser.
 
-The export captures all user-facing settings from the current session:
+The export captures the settings listed below. The frame stores its WiFi network name and password separately from the export. Importing a backup does not change the destination frame’s WiFi settings.
 
 Backups do not contain the Immich API key. Restoring a backup keeps the destination's existing key unchanged. When setting up a new frame, enter its API key on the Immich tab after restoring. [WireGuard VPN](/wireguard) settings and keys are not included either.
 

@@ -78,3 +78,7 @@ Yes. The [manual setup guide](/manual-setup) explains how to configure YAML subs
 ## Can I use EspFrame commercially?
 
 EspFrame project-owned code and documentation are licensed for non-commercial use. Commercial use needs separate permission from the project owner. Third-party components retain their own licenses. Read the [license terms](/license).
+
+## How do I change the WiFi network without resetting my frame?
+
+Use **Device → System → Wi-Fi** when the card is available. If the frame is already offline, join its setup hotspot and enter the new details there. See [Change a saved WiFi network](/troubleshooting#change-a-saved-wifi-network) for both methods.
