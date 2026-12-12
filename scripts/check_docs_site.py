@@ -221,8 +221,10 @@ def main() -> int:
         for href in ("#demo", "#where-to-buy", BASE_PATH + "screens", BASE_PATH + "install", BASE_PATH + "api-key"):
             if href not in home.main_links:
                 errors.append(f"index.html: missing homepage action {href}")
-        if not home.hero_image.get("srcset") or home.hero_image.get("fetchpriority") != "high":
-            errors.append("index.html: the homepage hero needs responsive sources and high fetch priority")
+        if not all(home.hero_image.get(key) for key in ("srcset", "sizes", "alt", "width", "height")):
+            errors.append("index.html: the homepage hero needs responsive sources, dimensions and alt text")
+        if home.hero_image.get("fetchpriority") != "high":
+            errors.append("index.html: the homepage hero needs high fetch priority")
         nav_label = "main-nav-aria-label"
         links = home.nav_links.get(nav_label)
         if not links or guide is None or links != guide.nav_links.get(nav_label):
