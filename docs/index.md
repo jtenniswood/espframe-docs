@@ -23,7 +23,7 @@ import './.vitepress/theme/home.css'
       width="1774"
       height="887"
       fetchpriority="high"
-      alt="A digital frame on a walnut cabinet showing a pebble beach on the south coast of England"
+      alt="A digital frame on an oak sideboard displays a photo of a pebble beach on the south coast of England"
     >
     <div class="frame-home__wrap frame-home__intro">
 
