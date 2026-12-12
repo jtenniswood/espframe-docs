@@ -215,10 +215,13 @@ def main() -> int:
     if not home:
         errors.append("index.html: rendered homepage is missing")
     else:
-        for anchor in ("demo", "get-started", "what-you-need", "where-to-buy", "privacy", "faq"):
+        for anchor in ("demo", "features", "get-started", "what-you-need", "where-to-buy", "privacy", "faq"):
             if anchor not in home.ids:
                 errors.append(f"index.html: missing homepage anchor #{anchor}")
-        for href in ("#demo", "#where-to-buy", BASE_PATH + "screens", BASE_PATH + "install", BASE_PATH + "api-key"):
+        for href in (
+            "#demo", "#where-to-buy", BASE_PATH + "screens", BASE_PATH + "install",
+            BASE_PATH + "api-key", BASE_PATH + "photo-sources", BASE_PATH + "screen-settings",
+        ):
             if href not in home.main_links:
                 errors.append(f"index.html: missing homepage action {href}")
         if not all(home.hero_image.get(key) for key in ("srcset", "sizes", "alt", "width", "height")):

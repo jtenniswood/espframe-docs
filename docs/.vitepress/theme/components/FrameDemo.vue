@@ -29,8 +29,8 @@ const photos = [
   },
 ]
 
-const photoSizes = '(max-width: 760px) calc(91vw - 14px), (max-width: 1247px) 49vw, 580px'
-const swipeDelay = 2000
+const photoSizes = '(max-width: 760px) 90vw, (max-width: 1546px) 46vw, 700px'
+const swipeDelay = 5000
 const dragThreshold = 8
 const swipeThreshold = 36
 const screen = ref<HTMLButtonElement | null>(null)
@@ -288,26 +288,10 @@ function activateScreen(event: MouseEvent) {
 </script>
 
 <template>
-  <section id="demo" class="frame-demo" tabindex="-1" aria-labelledby="demo-heading">
+  <section id="demo" class="frame-demo frame-home__wrap" tabindex="-1" aria-labelledby="demo-heading">
     <div class="frame-demo__intro">
-      <h2 id="demo-heading">Try the slideshow</h2>
-      <p id="frame-gestures">Swipe or drag through the sample photos. Double-tap to skip ahead, hold for three seconds to sleep, then tap to wake.</p>
-      <div class="frame-demo__controls" role="group" aria-label="Slideshow controls">
-        <button type="button" aria-label="Previous photo" :disabled="asleep" @click="moveManually(-1)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-        </button>
-        <button v-if="!reducedMotion" class="frame-demo__playback" type="button" :disabled="asleep" @click="paused = !paused">
-          {{ paused ? 'Play' : 'Pause' }}
-        </button>
-        <button type="button" aria-label="Next photo" :disabled="asleep" @click="moveManually(1)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-        </button>
-      </div>
-      <p class="frame-demo__guides">
-        <a :href="withBase('/touch-controls')">Touch controls</a>
-        <a :href="withBase('/photo-sources#photo-display')">Slideshow settings</a>
-        <a :href="withBase('/photo-sources#metadata')">Photo captions</a>
-      </p>
+      <h2 id="demo-heading">Give it <em>a swipe.</em></h2>
+      <p>Pick an <a :href="withBase('/photo-sources')">Immich album</a> or revisit this day in years past. EspFrame can even <a :href="withBase('/photo-sources#portrait-pairing')">pair two portraits</a> from the same day.</p>
     </div>
     <div class="frame-demo__display">
       <div class="frame-demo__stage">
@@ -379,6 +363,40 @@ function activateScreen(event: MouseEvent) {
       </div>
 
       <p class="frame-demo__sr-only" aria-live="polite">{{ announcement }}</p>
+    </div>
+    <div>
+      <div class="frame-demo__controls" role="group" aria-label="Slideshow controls">
+        <button type="button" aria-label="Previous photo" :disabled="asleep" @click="moveManually(-1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button
+          v-for="(sample, i) in photos"
+          :key="sample.src"
+          class="frame-demo__thumbnail"
+          type="button"
+          :aria-label="'Show photo ' + (i + 1) + ': ' + sample.alt"
+          :aria-pressed="index === i"
+          :disabled="asleep"
+          @click="moveManually(i - index)"
+        >
+          <img :src="withBase(sample.src.replace('.webp', '-480.webp'))" width="64" height="48" loading="lazy" alt="">
+        </button>
+        <button type="button" aria-label="Next photo" :disabled="asleep" @click="moveManually(1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <button v-if="!reducedMotion" type="button" :aria-label="paused ? 'Play' : 'Pause'" :disabled="asleep" @click="paused = !paused">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="paused ? 'M6 4l13 8-13 8Z' : 'M8 5v14M16 5v14'" /></svg>
+        </button>
+      </div>
+      <p id="frame-gestures">Swipe, drag or choose a photo above. Double-tap to skip. Hold for three seconds to sleep and tap to wake.</p>
+      <details class="frame-demo__guides">
+        <summary>Slideshow guides</summary>
+        <div>
+          <a :href="withBase('/touch-controls')">Touch controls</a>
+          <a :href="withBase('/photo-sources#photo-display')">Slideshow settings</a>
+          <a :href="withBase('/photo-sources#metadata')">Photo captions</a>
+        </div>
+      </details>
     </div>
   </section>
 </template>
