@@ -64,22 +64,13 @@
   --vp-c-text-2: var(--room-navy);
 }
 
-.frame-landing .DocSearch-Button {
-  --vp-c-bg-alt: #ffffff15;
-  border-radius: 999px;
+.frame-landing .VPNavBarSearch {
+  display: none;
 }
 
 @media (max-width: 959px) {
   .frame-landing .VPNavBarTitle .title {
     font-size: 1rem;
-  }
-
-  .frame-landing .DocSearch-Button .DocSearch-Button-Keys {
-    display: none;
-  }
-
-  .frame-landing .DocSearch-Button .DocSearch-Button-Placeholder {
-    padding-right: 0;
   }
 }
 
