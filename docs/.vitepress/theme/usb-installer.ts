@@ -19,3 +19,10 @@ export function preservingManifestUrl(manifest: Manifest, sourceUrl: string): st
   const preservingManifest = { ...manifest, new_install_prompt_erase: true, builds }
   return `data:application/json,${encodeURIComponent(JSON.stringify(preservingManifest))}`
 }
+
+export function hasFactoryBuild(manifest: Manifest | null, chipFamily: string): boolean {
+  return Array.isArray(manifest?.builds) && manifest.builds.length > 0 &&
+    manifest.builds.every(build => build?.chipFamily === chipFamily &&
+      Array.isArray(build.parts) && build.parts.some(part =>
+        !!part && typeof part.path === 'string' && part.path.length > 0 && part.offset === 0))
+}

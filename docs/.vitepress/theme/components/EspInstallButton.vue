@@ -8,7 +8,7 @@
     </div>
     <div v-else class="install-button">
       <section class="device-group">
-        <fieldset class="device-picker" aria-label="Choose JC8012P4A1 hardware version">
+        <fieldset class="device-picker" aria-label="Choose Espframe hardware">
           <div class="device-options">
             <label
               v-for="device in availableDevices"
@@ -32,7 +32,7 @@
         <button slot="activate" class="brand-button">Install {{ selectedDevice.label }}</button>
       </esp-web-install-button>
       <p v-else-if="manifestSource" role="status">
-        {{ manifestError ? 'Could not load the firmware for this revision. Reload the page to try again.' : 'Loading firmware details…' }}
+        {{ manifestError ? 'Could not load the firmware for this device. Reload the page to try again.' : 'Loading firmware details…' }}
       </p>
     </div>
   </div>
@@ -41,7 +41,7 @@
 <script setup>
 import { computed, ref, onMounted, watch } from 'vue'
 import { firmwareManifests } from '../../project-links'
-import { loadUsbInstaller, preservingManifestUrl } from '../usb-installer'
+import { hasFactoryBuild, loadUsbInstaller, preservingManifestUrl } from '../usb-installer'
 
 const devices = [
   {
@@ -62,6 +62,14 @@ const devices = [
     label: 'V3 — Production silicon',
     identification: 'Choose this when the chip revision is ESP32-P4 v3.x. This chip check takes priority over the rear-case number.',
     manifest: firmwareManifests.v3,
+    requirePublishedManifest: true,
+  },
+  {
+    id: 'seeed-ee03',
+    label: 'Seeed EE03 with 10.3-inch e-paper',
+    identification: 'Choose this for the Seeed EE03 carrier with its 10.3-inch, 1872 × 1404 grayscale panel.',
+    manifest: firmwareManifests.xiaoEpaper,
+    chipFamily: 'ESP32-S3',
     requirePublishedManifest: true,
   },
 ]
@@ -89,6 +97,10 @@ watch(manifestSource, async (source, _, onCleanup) => {
     if (!response.ok) throw new Error('Firmware manifest unavailable')
     const manifest = await response.json()
     if (request.signal.aborted) return
+    const chipFamily = selectedDevice.value?.chipFamily
+    if (chipFamily && !hasFactoryBuild(manifest, chipFamily)) {
+      throw new Error('No firmware build for this chip')
+    }
     loadedManifest.value = {
       source,
       url: preservingManifestUrl(manifest, response.url),
@@ -104,7 +116,9 @@ async function discoverPublishedDevices() {
   await Promise.all(devices.filter((device) => device.requirePublishedManifest).map(async (device) => {
     try {
       const response = await fetch(device.manifest, { cache: 'no-store' })
-      if (response.ok) available.add(device.id)
+      if (!response.ok) return
+      if (device.chipFamily && !hasFactoryBuild(await response.json(), device.chipFamily)) return
+      available.add(device.id)
     } catch (_) {
       // Keep unreleased device profiles hidden until their manifest is published.
     }
