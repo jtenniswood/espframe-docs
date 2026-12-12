@@ -3,38 +3,66 @@ title: EspFrame for Immich – DIY Digital Photo Frame on ESP32-P4
 titleTemplate: :title
 description: Build a digital photo frame for your Immich library with a 10.1-inch Guition touchscreen. Try the slideshow, find the display, and install EspFrame in a browser.
 layout: page
+pageClass: frame-landing
 sidebar: false
 ---
 
 <script setup>
 import { withBase } from 'vitepress'
 import FrameDemo from './.vitepress/theme/components/FrameDemo.vue'
-import FramePhoto from './.vitepress/theme/components/FramePhoto.vue'
 import './.vitepress/theme/home.css'
 </script>
 
 <main class="frame-home">
   <section class="frame-home__hero" aria-labelledby="espframe-for-immich">
-    <div class="frame-home__wrap frame-home__hero-layout">
-      <div class="frame-home__intro">
+    <img
+      class="frame-home__hardware-photo"
+      :src="withBase('/frame-at-home-1774.webp')"
+      :srcset="[768, 1280, 1774].map(width => withBase('/frame-at-home-' + width + '.webp') + ' ' + width + 'w').join(', ')"
+      sizes="(max-width: 760px) 152vw, 100vw"
+      width="1774"
+      height="887"
+      fetchpriority="high"
+      alt="A digital frame displaying sunlit mountains on a walnut record cabinet beside an orange lamp"
+    >
+    <div class="frame-home__wrap frame-home__intro">
 
-# A photo frame *for Immich* {#espframe-for-immich}
+# Your photos, *right at home.* {#espframe-for-immich}
 
-<p id="what-espframe-does" class="frame-home__lead">EspFrame brings albums, favorites, and memories from your own <a href="https://immich.app/">Immich</a> server to a 10.1-inch Guition touchscreen. No extra account or subscription.</p>
-        <div class="frame-home__actions">
-          <a class="frame-home__button" :href="withBase('/install')">Install EspFrame</a>
-          <a class="frame-home__button frame-home__button--secondary" href="#demo">Try the demo</a>
-        </div>
-        <p class="frame-home__buy">Need a screen? <a href="#where-to-buy">See where to buy</a></p>
+<p id="what-espframe-does" class="frame-home__lead">Turn a 10.1-inch touchscreen into a private photo frame for your <a href="https://immich.app/">Immich</a> library.</p>
+      <div class="frame-home__actions">
+        <a class="frame-home__button" :href="withBase('/install')">Get started <span aria-hidden="true">→</span></a>
+        <a class="frame-home__button frame-home__button--secondary" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
       </div>
-      <FramePhoto
-        class="frame-home__hardware-photo"
-        sizes="(max-width: 760px) calc(100vw - max(40px, 9vw)), (max-width: 1247px) 49vw, 604px"
-        fetchpriority="high"
-      />
     </div>
   </section>
   <div class="frame-home__wrap">
+    <section class="frame-home__setup" id="get-started" aria-labelledby="what-you-need">
+      <div>
+
+## From your library *to your shelf.* {#what-you-need}
+
+<p>EspFrame is free for <a :href="withBase('/license')">non-commercial use</a>. You’ll need an Immich server and <a href="#where-to-buy">a supported display</a>.</p>
+      </div>
+      <ol class="frame-home__steps">
+        <li id="where-to-buy">
+          <h3>Choose the display</h3>
+          <p>Look for the <a :href="withBase('/screens')">10.1-inch Guition ESP32-P4 JC8012P4A1</a> touchscreen.</p>
+          <div class="frame-home__stores">
+            <a href="https://s.click.aliexpress.com/e/_c3W5rWxB">Buy on AliExpress</a>
+            <a href="https://s.click.aliexpress.com/e/_c3YkE2a9">Buy on AliExpress (US)</a>
+          </div>
+        </li>
+        <li>
+          <h3>Install from your browser</h3>
+          <p>Connect the screen with a USB-C data cable. Open the <a :href="withBase('/install#steps')">web installer</a> in desktop Chrome or Edge and select your display revision.</p>
+        </li>
+        <li>
+          <h3>Connect to Immich</h3>
+          <p>Join your Wi-Fi network, then open the address shown on the frame. Enter your Immich server URL and a <a :href="withBase('/api-key')">read-only API key</a>.</p>
+        </li>
+      </ol>
+    </section>
     <FrameDemo />
     <section class="frame-home__features" aria-labelledby="features">
 
@@ -57,33 +85,6 @@ import './.vitepress/theme/home.css'
           <a :href="withBase('/screen-settings')">Set a screen schedule</a>
         </article>
       </div>
-    </section>
-    <section class="frame-home__split frame-home__setup" id="get-started" aria-labelledby="what-you-need">
-      <div>
-
-## What you’ll need {#what-you-need}
-
-<p>EspFrame firmware is free for <a :href="withBase('/license')">non-commercial use</a>. You supply the display and an Immich server. The browser installer takes you through setup.</p>
-        <a class="frame-home__button" :href="withBase('/install')">Install EspFrame</a>
-      </div>
-      <ol class="frame-home__steps">
-        <li id="where-to-buy">
-          <h3>Choose the display</h3>
-          <p>Look for the <a :href="withBase('/screens')">10.1-inch Guition ESP32-P4 JC8012P4A1</a> touchscreen.</p>
-          <div class="frame-home__stores">
-            <a href="https://s.click.aliexpress.com/e/_c3W5rWxB">Buy on AliExpress</a>
-            <a href="https://s.click.aliexpress.com/e/_c3YkE2a9">Buy on AliExpress (US)</a>
-          </div>
-        </li>
-        <li>
-          <h3>Install from your browser</h3>
-          <p>Connect the screen with a USB-C data cable. Open the <a :href="withBase('/install#steps')">web installer</a> in desktop Chrome or Edge and select your display revision.</p>
-        </li>
-        <li>
-          <h3>Connect to Immich</h3>
-          <p>Join your Wi-Fi network, then open the address shown on the frame. Enter your Immich server URL and a <a :href="withBase('/api-key')">read-only API key</a>.</p>
-        </li>
-      </ol>
     </section>
     <section class="frame-home__split frame-home__faq" aria-labelledby="faq">
       <div>
