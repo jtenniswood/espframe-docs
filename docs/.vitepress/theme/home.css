@@ -23,21 +23,21 @@
 }
 
 .frame-landing {
-  --room-green: #171e19;
-  --room-peach: #ffbc96;
-  --room-cream: #fffaf0;
+  --room-navy: #131c38;
+  /* The photo stays dark in both themes. Use VitePress's dark indigo link color. */
+  --room-accent: #a8b1ff;
   --room-width: min(86%, 1330px);
 }
 
 /* Keep the shared navigation over the photograph until the visitor scrolls. */
 .frame-landing .VPNavBar:not(.screen-open) {
-  --vp-nav-bg-color: var(--room-green);
-  --vp-c-text-1: var(--room-cream);
-  --vp-c-text-2: var(--room-cream);
-  --vp-c-brand-1: var(--room-peach);
+  --vp-nav-bg-color: var(--room-navy);
+  --vp-c-text-1: var(--vp-c-white);
+  --vp-c-text-2: var(--vp-c-white);
+  --vp-c-brand-1: var(--room-accent);
   --vp-c-divider: #fff4;
   --vp-c-gutter: transparent;
-  --vp-c-bg-elv: var(--room-green);
+  --vp-c-bg-elv: var(--room-navy);
 }
 
 .frame-landing .VPNavBar.top:not(.screen-open) {
@@ -68,9 +68,9 @@
 }
 
 .frame-landing .VPNavBar .VPSwitch {
-  --vp-c-neutral-inverse: var(--room-cream);
-  --vp-c-text-1: var(--room-green);
-  --vp-c-text-2: var(--room-green);
+  --vp-c-neutral-inverse: var(--vp-c-white);
+  --vp-c-text-1: var(--room-navy);
+  --vp-c-text-2: var(--room-navy);
 }
 
 .frame-landing .DocSearch-Button {
@@ -104,31 +104,23 @@
 }
 
 .frame-landing .github-stars:hover {
-  background: var(--room-green);
+  background: var(--room-navy);
 }
 
 .frame-home {
-  --home-paper: #faf5eb;
-  --home-ink: #16231c;
-  --home-muted: #4a5048;
-  --home-line: color-mix(in srgb, var(--home-ink) 20%, transparent);
-  --home-button-bg: var(--room-peach);
-  --home-button-text: var(--room-green);
-  --home-button-hover: #ffceaf;
-  --home-focus: #91442b;
+  --home-ink: var(--vp-c-text-1);
+  --home-muted: var(--vp-c-text-2);
+  --home-line: var(--vp-c-divider);
+  --home-button-bg: var(--vp-button-brand-bg);
+  --home-button-text: var(--vp-button-brand-text);
+  --home-button-hover: var(--vp-button-brand-hover-bg);
+  --home-focus: var(--vp-c-brand-1);
   --home-headline: 'Instrument Serif', Georgia, serif;
   font-family: Rubik, var(--vp-font-family-base);
   container: frame-home / inline-size;
   margin-top: calc(-1 * var(--vp-nav-height));
-  background: var(--home-paper);
+  background: var(--vp-c-bg);
   color: var(--home-ink);
-}
-
-.dark .frame-home {
-  --home-paper: var(--room-green);
-  --home-ink: var(--room-cream);
-  --home-muted: #d3d5ca;
-  --home-focus: var(--room-peach);
 }
 
 .frame-home a:focus-visible,
@@ -157,13 +149,13 @@
 }
 
 .frame-home__hero {
-  --home-ink: var(--room-cream);
-  --home-muted: var(--room-cream);
-  --home-focus: var(--room-peach);
+  --home-ink: var(--vp-c-white);
+  --home-muted: var(--vp-c-white);
+  --home-focus: var(--room-accent);
   position: relative;
   isolation: isolate;
   color: var(--home-ink);
-  background: var(--room-green);
+  background: var(--room-navy);
 }
 
 .frame-home__hardware-photo,
@@ -178,7 +170,9 @@
 
 .frame-home__hero::after {
   content: '';
-  background: linear-gradient(#0b0e0ae6, transparent 23%), linear-gradient(90deg, #0d130c33, transparent 55%);
+  background:
+    linear-gradient(#0b1129e6, transparent 23%),
+    linear-gradient(90deg, var(--room-navy), #14234abb 35%, transparent 58%);
 }
 
 .frame-home__intro {
@@ -695,7 +689,7 @@
   }
 
   .frame-home__button--secondary {
-    --home-button-bg: #0b110dc9;
+    --home-button-bg: #131c38d9;
   }
 }
 
@@ -719,7 +713,7 @@
   }
 
   .frame-home__hero::after {
-    background: linear-gradient(var(--room-green), transparent 27%);
+    background: linear-gradient(var(--room-navy), transparent 27%);
   }
 
   .frame-home__lead {
