@@ -60,7 +60,7 @@ onUnmounted(() => desktop.removeEventListener('change', loadStars))
   margin-left: 12px;
   padding: 0 10px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
+  border-radius: 999px;
   color: var(--vp-c-text-1);
   font-size: 13px;
   font-weight: 600;
