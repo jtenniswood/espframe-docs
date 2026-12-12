@@ -680,7 +680,7 @@
   .frame-home__hero::after {
     top: auto;
     height: 76vw;
-    object-position: 88% center;
+    object-position: right center;
   }
 
   .frame-home__hero::after {
