@@ -38,12 +38,33 @@ join the network named on the card and follow the captive setup page. If the
 frame is already connected, open the address on the card to configure Immich.
 The first successful photo refresh replaces the card.
 
-Use **Slideshow Interval**, **Pause**, and **Next Photo** in the browser to
-control playback. The default interval is 15 minutes. The frame queues a next
-photo request until at least three minutes have elapsed since the last refresh.
+### Change the photo now
+
+Open **Immich → Frequency** and press **Next Photo**, or press **BUTTON1**
+on the EE03. This requests a photo immediately, even when the slideshow is
+paused. If the frame is busy, it finishes the current update first. Several
+presses during an update request one more photo.
+
 The **Frequency** card shows when the frame is fetching a photo or sending it
-to the panel. If the frame reports a photo or panel update problem, check the
-status there while troubleshooting.
+to the panel. Allow a few seconds for the download and grayscale refresh.
+If only one photo matches your filters, the frame can refresh the same image.
+
+**Slideshow Interval** controls automatic changes. The default is 15 minutes
+and the minimum is three minutes. A manual refresh restarts the interval.
+If you paused the slideshow, it stays paused until you press **Resume**.
+
+### Pair portrait photos
+
+Open **Immich → Portrait Pairing**. Pairing is on by default. The frame looks
+for a second portrait taken on the **Same Day**. Change **Pairing Range** to
+widen the search, or choose **Any Time**. Turn on **Show Paired Portraits Only**
+to skip portraits that have no match. Landscape photos can still appear unless
+you select **Portrait Only** under **Filters**.
+
+The frame fits each Immich preview into the 1872 × 1404 display, or into
+936 × 1404 for each portrait in a pair. It keeps the original proportions,
+so some photos have white margins. Image detail depends on the preview
+resolution available from Immich.
 
 Use [Filters](/photo-sources) to choose albums, people, tags, or an orientation.
 **Memories** shows On This Day photos from Immich. Its optional fallback
