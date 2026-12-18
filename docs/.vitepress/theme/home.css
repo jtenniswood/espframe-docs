@@ -58,7 +58,7 @@
 }
 
 .frame-home__hardware-photo {
-  width: 295%;
+  width: 264%;
   transform: translate(-68.2%, -62.6%);
 }
 
@@ -379,7 +379,7 @@
 }
 
 .frame-schedule__room img {
-  width: 200%;
+  width: 180%;
   transform: translate(-47.5%, -52.5%);
   opacity: 0;
 }
