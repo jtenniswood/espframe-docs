@@ -29,7 +29,7 @@ const photos = [
   },
 ]
 
-const photoSizes = '(max-width: 760px) 96vw, (max-width: 1440px) 61vw, 884px'
+const photoSizes = '(max-width: 760px) 100vw, (max-width: 1264px) calc(100vw - 64px), 1200px'
 const swipeDelay = 5000
 const dragThreshold = 8
 const swipeThreshold = 36

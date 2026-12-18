@@ -28,21 +28,23 @@
 }
 
 .frame-home__row {
-  --home-copy: minmax(17rem, 1fr);
-  --home-display: minmax(0, 2fr);
   display: grid;
-  grid-template-columns: var(--home-copy) var(--home-display);
-  align-items: center;
-  column-gap: clamp(2rem, 3.5vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 1200px;
   padding-block: var(--home-space);
   border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.frame-home__hero {
+  padding-top: clamp(2rem, 3.5vw, 3.5rem);
 }
 
 /* Keep the full bezel in view as the room photos scale with the column. */
 .frame-home__scene {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1.45;
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
 }
@@ -56,7 +58,7 @@
 }
 
 .frame-home__hardware-photo {
-  width: 280%;
+  width: 295%;
   transform: translate(-68.2%, -62.6%);
 }
 
@@ -130,22 +132,6 @@
   margin-top: 1.75rem;
 }
 
-.frame-demo {
-  grid-template-columns: var(--home-display) var(--home-copy);
-}
-
-.frame-demo__display {
-  grid-area: 1 / 1 / 3;
-}
-
-.frame-demo__intro {
-  align-self: end;
-}
-
-.frame-demo__controls-wrap {
-  align-self: start;
-}
-
 .frame-demo__intro p,
 .frame-home__setup p,
 .frame-schedule p {
@@ -159,7 +145,7 @@
   display: flex;
   align-items: center;
   gap: clamp(0.15rem, 0.55vw, 0.6rem);
-  margin-block: 1.75rem 1rem;
+  justify-content: center;
 }
 
 .frame-demo__controls button {
@@ -224,12 +210,14 @@
 
 .frame-demo__guides summary {
   width: fit-content;
+  margin-inline: auto;
   cursor: pointer;
 }
 
 .frame-demo__guides div,
 .frame-home__stores {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
   margin-top: 0.5rem;
@@ -370,6 +358,8 @@
 }
 
 #frame-gestures {
+  text-align: center;
+  text-wrap: balance;
   margin-top: 0.85rem;
   color: var(--vp-c-text-2);
   line-height: 1.6;
@@ -389,7 +379,7 @@
 }
 
 .frame-schedule__room img {
-  width: 190%;
+  width: 200%;
   transform: translate(-47.5%, -52.5%);
   opacity: 0;
 }
@@ -409,7 +399,7 @@
   gap: 0.125rem;
   padding: 0.25rem;
   border-radius: 2rem;
-  margin-top: 2rem;
+  margin-top: 1rem;
   background: var(--vp-c-bg-soft);
 }
 
@@ -434,7 +424,7 @@
 }
 
 .frame-schedule p {
-  max-width: 24rem;
+  max-width: 30rem;
   min-height: 3.2em;
   margin-block: 1.25rem 1rem;
 }
@@ -504,10 +494,6 @@
 .frame-home__steps p {
   margin: 0.65rem auto 0;
   max-width: 34ch;
-}
-
-.frame-home__stores {
-  justify-content: center;
 }
 
 .frame-home__faq {
@@ -586,7 +572,37 @@
   text-decoration: none;
 }
 
-@container frame-home (760px < width <= 1120px) or (max-width: 380px) {
+@container frame-home (width > 760px) {
+  .frame-home__intro,
+  .frame-demo__intro,
+  .frame-schedule__copy {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4vw;
+    align-items: center;
+  }
+
+  .frame-home__intro h1 {
+    grid-row: span 2;
+  }
+
+  .frame-home__lead,
+  .frame-demo__intro p,
+  .frame-schedule p {
+    margin: 0;
+  }
+
+  .frame-schedule__picker {
+    grid-area: 2 / 1;
+    justify-self: start;
+  }
+
+  .frame-schedule__copy a {
+    justify-self: start;
+  }
+}
+
+@container frame-home (760px < width <= 820px) or (max-width: 380px) {
   .frame-schedule__picker svg {
     display: none;
   }
@@ -598,8 +614,7 @@
 
 @container frame-home (max-width: 760px) {
   .frame-home__steps,
-  .frame-home__faq,
-  .frame-home__row {
+  .frame-home__faq {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
@@ -612,13 +627,19 @@
     font-size: clamp(2.25rem, 11vw, 3.5rem);
   }
 
-  .frame-home__scene,
-  .frame-demo__display {
-    margin-inline: -3vw;
+  .frame-home__row {
+    width: 100%;
   }
 
-  .frame-demo__display {
-    grid-area: auto;
+  .frame-home__intro,
+  .frame-demo__intro,
+  .frame-demo__controls-wrap,
+  .frame-schedule__copy {
+    margin-inline: 5%;
+  }
+
+  .frame-home__scene {
+    border-radius: 0;
   }
 
   .frame-demo__controls button {
@@ -626,9 +647,7 @@
   }
 
   .frame-demo__controls {
-    justify-content: center;
     gap: 0.25rem;
-    margin-top: 0;
   }
 
   .frame-schedule__picker {
