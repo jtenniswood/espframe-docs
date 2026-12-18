@@ -29,11 +29,11 @@ import './.vitepress/theme/home.css'
     <div class="frame-home__scene">
       <img
         class="frame-home__hardware-photo"
-        :src="withBase('/frame-at-home-1774.webp')"
-        :srcset="[768, 1280, 1774].map(width => withBase('/frame-at-home-' + width + '.webp') + ' ' + width + 'w').join(', ')"
-        sizes="(max-width: 746px) 238vw, 1774px"
-        width="1774"
-        height="887"
+        :src="withBase('/frame-beach-1536.webp')"
+        :srcset="[480, 768, 1152, 1536].map(width => withBase('/frame-beach-' + width + '.webp') + ' ' + width + 'w').join(', ')"
+        sizes="(max-width: 760px) 96vw, (max-width: 1264px) calc(62vw - 40px), 738px"
+        width="1536"
+        height="1024"
         fetchpriority="high"
         alt="A slim digital frame on an oak side table shows 18:42 over a pebble beach photo labelled South Coast, United Kingdom, September 2018"
       >
