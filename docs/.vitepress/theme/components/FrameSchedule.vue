@@ -26,27 +26,25 @@ const period = ref(periods[1])
 </script>
 
 <template>
-  <section class="frame-schedule" aria-labelledby="features">
-    <div class="frame-home__wrap">
-      <div class="frame-schedule__copy">
-        <h2 id="features">From sunrise <em>to lights out.</em></h2>
-        <div class="frame-schedule__picker" role="group" aria-label="Preview screen brightness by time of day">
-          <button
-            v-for="option in periods"
-            :key="option.name"
-            type="button"
-            :aria-pressed="period.name === option.name"
-            @click="period = option"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="option.icon" /></svg>
-            {{ option.name }}
-          </button>
-        </div>
-        <p aria-live="polite">{{ period.description }}</p>
-        <a :href="withBase('/screen-settings')">Set your screen schedule <span aria-hidden="true">→</span></a>
+  <section class="frame-schedule frame-home__wrap frame-home__row" aria-labelledby="features">
+    <div class="frame-schedule__copy">
+      <h2 id="features">From sunrise to lights out.</h2>
+      <div class="frame-schedule__picker" role="group" aria-label="Preview screen brightness by time of day">
+        <button
+          v-for="option in periods"
+          :key="option.name"
+          type="button"
+          :aria-pressed="period.name === option.name"
+          @click="period = option"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="option.icon" /></svg>
+          {{ option.name }}
+        </button>
       </div>
+      <p aria-live="polite">{{ period.description }}</p>
+      <a :href="withBase('/screen-settings')">Set your screen schedule <span aria-hidden="true">→</span></a>
     </div>
-    <div class="frame-schedule__room" aria-hidden="true">
+    <div class="frame-home__scene frame-schedule__room" aria-hidden="true">
       <img
         v-for="option in periods"
         :key="option.image"

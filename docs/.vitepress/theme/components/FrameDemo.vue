@@ -29,7 +29,7 @@ const photos = [
   },
 ]
 
-const photoSizes = '(max-width: 760px) 90vw, (max-width: 1546px) 46vw, 700px'
+const photoSizes = '(max-width: 760px) 90vw, (max-width: 1529px) 51vw, 777px'
 const swipeDelay = 5000
 const dragThreshold = 8
 const swipeThreshold = 36
@@ -288,9 +288,9 @@ function activateScreen(event: MouseEvent) {
 </script>
 
 <template>
-  <section id="demo" class="frame-demo frame-home__wrap" tabindex="-1" aria-labelledby="demo-heading">
+  <section id="demo" class="frame-demo frame-home__wrap frame-home__row" tabindex="-1" aria-labelledby="demo-heading">
     <div class="frame-demo__intro">
-      <h2 id="demo-heading">Give it <em>a swipe.</em></h2>
+      <h2 id="demo-heading">Give it a swipe.</h2>
       <p>Pick an <a :href="withBase('/photo-sources')">Immich album</a> or revisit this day in years past. EspFrame can even <a :href="withBase('/photo-sources#portrait-pairing')">pair two portraits</a> from the same day.</p>
     </div>
     <div class="frame-demo__display">
@@ -364,7 +364,7 @@ function activateScreen(event: MouseEvent) {
 
       <p class="frame-demo__sr-only" aria-live="polite">{{ announcement }}</p>
     </div>
-    <div>
+    <div class="frame-demo__controls-wrap">
       <div class="frame-demo__controls" role="group" aria-label="Slideshow controls">
         <button type="button" aria-label="Previous photo" :disabled="asleep" @click="moveManually(-1)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
