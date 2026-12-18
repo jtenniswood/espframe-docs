@@ -31,7 +31,7 @@ import './.vitepress/theme/home.css'
         class="frame-home__hardware-photo"
         :src="withBase('/frame-at-home-1774.webp')"
         :srcset="[768, 1280, 1774].map(width => withBase('/frame-at-home-' + width + '.webp') + ' ' + width + 'w').join(', ')"
-        sizes="(max-width: 760px) 218vw, (max-width: 1529px) 123vw, 1774px"
+        sizes="(max-width: 760px) 270vw, (max-width: 1060px) 168vw, 1774px"
         width="1774"
         height="887"
         fetchpriority="high"
