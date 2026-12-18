@@ -43,6 +43,8 @@
 /* Keep the full bezel in view as the room photos scale with the column. */
 .frame-home__scene {
   position: relative;
+  width: min(90%, 960px);
+  margin-inline: auto;
   overflow: hidden;
   aspect-ratio: 1.45;
   border-radius: 8px;
@@ -636,10 +638,6 @@
   .frame-demo__controls-wrap,
   .frame-schedule__copy {
     margin-inline: 5%;
-  }
-
-  .frame-home__scene {
-    border-radius: 0;
   }
 
   .frame-demo__controls button {
