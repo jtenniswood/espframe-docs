@@ -3,38 +3,40 @@ title: EspFrame for Immich – DIY Digital Photo Frame on ESP32-P4
 titleTemplate: :title
 description: Build a digital photo frame for your Immich library with a 10.1-inch Guition touchscreen. Try the slideshow, find the display, and install EspFrame in a browser.
 layout: page
-pageClass: frame-landing
 sidebar: false
 ---
 
 <script setup>
 import { withBase } from 'vitepress'
+import { VPButton } from 'vitepress/theme'
 import FrameDemo from './.vitepress/theme/components/FrameDemo.vue'
 import FrameSchedule from './.vitepress/theme/components/FrameSchedule.vue'
 import './.vitepress/theme/home.css'
 </script>
 
 <main id="home" class="frame-home">
-  <section class="frame-home__hero" aria-labelledby="espframe-for-immich">
-    <img
-      class="frame-home__hardware-photo"
-      :src="withBase('/frame-at-home-1774.webp')"
-      :srcset="[768, 1280, 1774].map(width => withBase('/frame-at-home-' + width + '.webp') + ' ' + width + 'w').join(', ')"
-      sizes="(max-width: 760px) 152vw, 100vw"
-      width="1774"
-      height="887"
-      fetchpriority="high"
-      alt="A slim digital frame on an oak side table shows 18:42 over a pebble beach photo labelled South Coast, United Kingdom, September 2018"
-    >
-    <div class="frame-home__wrap frame-home__intro">
+  <section class="frame-home__wrap frame-home__row frame-home__hero" aria-labelledby="espframe-for-immich">
+    <div class="frame-home__intro">
 
 # Your photos, *right at home.* {#espframe-for-immich}
 
 <p id="what-espframe-does" class="frame-home__lead">Turn a 10.1-inch touchscreen into a private photo frame for your <a href="https://immich.app/">Immich</a> library.</p>
       <div class="frame-home__actions">
-        <a class="frame-home__button" :href="withBase('/install')">Get started <span aria-hidden="true">→</span></a>
-        <a class="frame-home__button frame-home__button--secondary" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
+        <VPButton href="/install" text="Get started" />
+        <VPButton theme="alt" href="#demo" text="Try the demo" />
       </div>
+    </div>
+    <div class="frame-home__scene">
+      <img
+        class="frame-home__hardware-photo"
+        :src="withBase('/frame-beach-1536.webp')"
+        :srcset="[480, 768, 1152, 1536].map(width => withBase('/frame-beach-' + width + '.webp') + ' ' + width + 'w').join(', ')"
+        sizes="(max-width: 760px) 96vw, (max-width: 1264px) calc(62vw - 40px), 738px"
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+        alt="A slim digital frame on an oak side table shows 18:42 over a pebble beach photo labelled South Coast, United Kingdom, September 2018"
+      >
     </div>
   </section>
   <FrameDemo />
@@ -42,7 +44,7 @@ import './.vitepress/theme/home.css'
   <div class="frame-home__wrap">
     <section class="frame-home__setup" id="get-started" aria-labelledby="what-you-need">
 
-## Build your *own frame.* {#what-you-need}
+## Build your own frame. {#what-you-need}
 
 <p>Bring your Immich library, <a href="#where-to-buy">a touchscreen</a> and a USB-C data cable. EspFrame is free for <a :href="withBase('/license')">non-commercial use</a>.</p>
       <ol class="frame-home__steps">
@@ -96,7 +98,7 @@ import './.vitepress/theme/home.css'
           <p>Connect the frame to Wi-Fi and open the address on the frame. Enter your Immich server URL and a <a :href="withBase('/api-key')">read-only API key</a>.</p>
         </li>
       </ol>
-      <a class="frame-home__button" :href="withBase('/install')">Start installation <span aria-hidden="true">→</span></a>
+      <VPButton href="/install" text="Start installation" />
     </section>
     <section class="frame-home__faq" aria-labelledby="faq">
       <div>
