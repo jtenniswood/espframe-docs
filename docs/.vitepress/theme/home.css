@@ -60,8 +60,8 @@
 }
 
 .frame-home__hardware-photo {
-  width: 264%;
-  transform: translate(-68.2%, -62.6%);
+  width: 106%;
+  transform: translate(-50%, -50%);
 }
 
 .frame-home h1,
@@ -575,7 +575,15 @@
 }
 
 @container frame-home (width > 760px) {
-  .frame-home__intro,
+  .frame-home__hero {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+  }
+
+  .frame-home__hero .frame-home__scene {
+    width: 100%;
+  }
+
   .frame-demo__intro,
   .frame-schedule__copy {
     display: grid;
@@ -584,11 +592,6 @@
     align-items: center;
   }
 
-  .frame-home__intro h1 {
-    grid-row: span 2;
-  }
-
-  .frame-home__lead,
   .frame-demo__intro p,
   .frame-schedule p {
     margin: 0;
