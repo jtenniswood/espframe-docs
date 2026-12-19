@@ -40,9 +40,11 @@ The **Previous firmware** panel lists up to four earlier stable releases. Select
 These version numbers refer to the firmware. The same steps apply to V1, V2 and V3 displays.
 
 1. Wake the frame and make sure it can display an Immich photo. Keep it powered and connected to Wi-Fi throughout both restarts.
-2. Open **Device → Firmware** in the frame’s web settings. Turn on **Auto Update** for the display. If it’s already on and the frame stays on v1, turn it off, wait for the change to save, then turn it back on. This starts a fresh check even if the frame missed its scheduled check while offline. If you just used **Check for Update**, wait at least 30 seconds before toggling.
+2. Open **Device → Firmware → Auto updates** in the frame’s web settings. Leave **Auto Update** on for the display. To have the frame check within the next hour, set **Update Frequency** to **Hourly**. Keep the frame online without restarting it while you wait. On v1.18.0, restarting can cause the first check to run before Wi-Fi connects.
 3. After the first restart, the frame may show a v2 version number while it still runs ESPHome. Leave **Auto Update** on and let it display a photo. The intermediate firmware checks that it started successfully, then downloads the native firmware automatically.
-4. After the second restart, reload the web settings. Check the installed version under **Firmware** and confirm that the slideshow has resumed.
+4. After the second restart, reload the web settings. Check the installed version under **Firmware** and confirm that the slideshow has resumed. Restore your preferred **Update Frequency**.
+
+**To start sooner**, turn **Auto Update** off, wait for the change to save, then turn it back on while the frame is online. If you just used **Check for Update**, wait at least 30 seconds before toggling.
 
 If the second restart doesn’t happen, open **Firmware** and check the migration message. Frames with WireGuard configured stay on ESPHome to preserve their tunnel settings.
 
