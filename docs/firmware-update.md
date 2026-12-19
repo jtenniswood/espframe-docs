@@ -35,6 +35,17 @@ OTA updates and rollbacks preserve the Home Assistant encryption key stored on t
 The **Previous firmware** panel lists up to four earlier stable releases. Select a version and confirm the installation to roll back. The browser downloads that release, uploads it directly to the display, and waits for the display to restart. Do not remove power during an update.
 
 
+## Upgrade from v1 to v2 over Wi-Fi
+
+These version numbers refer to the firmware. The same steps apply to V1, V2 and V3 displays.
+
+1. Wake the frame and make sure it can display an Immich photo. Keep it powered and connected to Wi-Fi throughout both restarts.
+2. Open **Device → Firmware** in the frame’s web settings. Turn on **Auto Update** for the display. If it’s already on and the frame stays on v1, turn it off, wait for the change to save, then turn it back on. This starts a fresh check even if the frame missed its scheduled check while offline. If you just used **Check for Update**, wait at least 30 seconds before toggling.
+3. After the first restart, the frame may show a v2 version number while it still runs ESPHome. Leave **Auto Update** on and let it display a photo. The intermediate firmware checks that it started successfully, then downloads the native firmware automatically.
+4. After the second restart, reload the web settings. Check the installed version under **Firmware** and confirm that the slideshow has resumed.
+
+If the second restart doesn’t happen, open **Firmware** and check the migration message. Frames with WireGuard configured stay on ESPHome to preserve their tunnel settings.
+
 ## ESP32-C6 Wi-Fi Coprocessor Updates
 
 The 10-inch ESP32-P4 frame also exposes separate controls in the **WiFi firmware** panel inside the grouped Firmware card. The Wi-Fi coprocessor has a separate firmware manifest.

@@ -84,7 +84,7 @@ Choose your timezone and clock format to finish setup. Once photos start appeari
 ::: details Updating an existing EspFrame
 If you’re returning from the native prototype, choose the same hardware revision and leave **Erase device** unchecked to recover your previous settings.
 
-A frame running legacy firmware with **Auto Update** enabled can install an intermediate update and then switch to native firmware. Open **Firmware** in the frame’s web settings to see the target version and any condition the bridge is waiting for. Keep the frame powered on and let it display an Immich photo so it can finish the update and restart.
+A frame running legacy firmware with **Auto Update** enabled can install an intermediate update and then switch to native firmware. Open **Firmware** in the frame’s web settings to see the target version and any condition the bridge is waiting for. Keep the frame powered on and let it display an Immich photo so it can finish the update and restart. [Follow the v1 to v2 update steps](/firmware-update#upgrade-from-v1-to-v2-over-wi-fi) if the frame stays on v1.
 :::
 
 <style scoped>
