@@ -22,7 +22,7 @@ The Device settings page is divided into **Display**, **Sleep & Schedule**, and 
 
 ## Text Shadow
 
-On native firmware, open the frame’s web interface and go to **Immich → Display**. Use **Text Shadow** to adjust the shadow behind the clock, photo date, and location. At **0%** the shadow disappears. **100%** uses the original shadow strength.
+On native firmware, open the frame’s web interface and go to **Immich → Display**. Use **Text Shadow** to adjust the shadow behind the clock, photo date, and location. At **0%** the shadow disappears. The default of **70%** uses the original shadow strength. Move the slider above **70%** for a stronger shadow.
 
 The setting takes effect without restarting the frame and is included in configuration backups.
 
