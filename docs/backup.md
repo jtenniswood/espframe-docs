@@ -24,6 +24,7 @@ Backups do not contain the Immich API key. Restoring a backup keeps the destinat
 | **Frequency** | Slideshow interval, slideshow progress ring, connection timeout |
 | **Firmware Updates** | Display auto update, update frequency, WiFi firmware auto update |
 | **Clock** | Show clock, format, timezone |
+| **Text Shadow** | Shadow strength for the clock and photo captions on native firmware |
 | **Screen Brightness** | Daytime brightness, nighttime brightness |
 | **Night Schedule** | Enable, on time, off time, wake timeout |
 | **Rotation** | Rotation |

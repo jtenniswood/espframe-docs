@@ -20,6 +20,12 @@ The Device settings page is divided into **Display**, **Sleep & Schedule**, and 
 | **Evening Transition** | Immediately | Time to reach the new brightness after sunset |
 <!-- ESPFRAME:SETTINGS_TABLE screen_brightness END -->
 
+## Text Shadow
+
+On native firmware, open the frame’s web interface and go to **Immich → Display**. Use **Text Shadow** to adjust the shadow behind the clock, photo date, and location. At **0%** the shadow disappears. The default of **70%** uses the original shadow strength. Move the slider above **70%** for a stronger shadow.
+
+The setting takes effect without restarting the frame and is included in configuration backups.
+
 ## Night Schedule
 
 **Night Schedule** turns the display fully off outside a time window: it switches to a black page, pauses LVGL, turns the backlight light off, and forces the physical PWM output off. When **Schedule Screen Off** is off, only day/night brightness applies. On/Off are hour-of-day (0–23). In HA: **Screen: Schedule Enabled**, **Screen: Schedule On Hour**, **Screen: Schedule Off Hour**, **Screen: Schedule Wake Timeout**.
