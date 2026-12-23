@@ -246,6 +246,10 @@ photo selection** can also keep recently downloaded previews. **Selected
 album** keeps a specific album ready for outages while the online slideshow
 uses the usual settings.
 
+If the frame restarts without a valid clock, a relative capture-date filter
+uses the last local date recorded with its synced or recently cached photos.
+The filter returns to the current date once the clock is available.
+
 The default storage limit is 4 GiB. Set the refresh to manual, hourly, daily,
 weekly on Monday, or monthly on the first day. Refresh times use the frame’s
 time zone. Hourly refreshes use the minute from the selected time. **Prefer
@@ -269,6 +273,9 @@ Try these checks on a dedicated test frame.
   showing cached photos and returns to online playback when Immich is back.
 - Disconnect Wi-Fi and power-cycle the frame. Verify that the stored photos
   still play after the frame restarts.
+- Repeat the offline power cycle with a relative capture-date filter. Check
+  that the frame can play matches from the last recorded date before it
+  regains its clock.
 - Add or remove a photo in the selected album. Sync again, disconnect the
   network, and check the updated selection.
 - Fill an **All Photos** cache to its limit. Archive one cached photo in
