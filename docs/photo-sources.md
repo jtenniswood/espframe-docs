@@ -285,7 +285,11 @@ Try these checks on a dedicated test frame.
 - Add or remove a photo in the selected album. Sync again, disconnect the
   network, and check the updated selection.
 - Fill an **All Photos** cache to its limit. Archive one cached photo in
-  Immich, refresh, then verify it no longer appears in offline playback.
+  Immich after it appears in offline playback. Refresh, disconnect Wi-Fi
+  again, and swipe backward through the earlier photos without rebooting.
+  The archived photo should be gone from swipe history. If it is still on
+  screen when the refresh finishes, it can stay visible until the next
+  transition.
 - Near the card's cache limit, switch to a different selection and sync.
   Verify that the frame can reuse space from the previous cache and that
   unrelated files on the card are still present.
