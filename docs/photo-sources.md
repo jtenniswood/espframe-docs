@@ -255,10 +255,13 @@ screen on. It leaves a short gap between sync steps while the screen is
 on. Waking the frame interrupts background sync so playback can resume.
 
 The frame leaves space on the card for future refreshes. When an **All
-Photos** cache reaches its limit, each refresh adds a small batch of new
-previews and keeps the older photos that still fit. If the card runs low
-on space, Espframe verifies the active catalogue before reclaiming its
-older recovery copy.
+Photos** cache reaches its limit, each refresh can add a small batch of new
+previews. The frame checks older previews against Immich and keeps the photos
+that still match and fit. If Immich fails to complete the check, the previous
+offline selection stays available. Older Immich versions check one photo per
+request, so a large cache may take longer to refresh. If the card runs low on
+space, Espframe verifies the active catalogue before reclaiming its older
+recovery copy.
 
 Try these checks on a dedicated test frame.
 
@@ -268,6 +271,8 @@ Try these checks on a dedicated test frame.
   still play after the frame restarts.
 - Add or remove a photo in the selected album. Sync again, disconnect the
   network, and check the updated selection.
+- Fill an **All Photos** cache to its limit. Archive one cached photo in
+  Immich, refresh, then verify it no longer appears in offline playback.
 - Cancel a first sync after some previews have downloaded. The frame can
   reclaim those unpublished previews while disconnected. Connect again
   and run **Sync now** to verify that the recovered space can be reused.
