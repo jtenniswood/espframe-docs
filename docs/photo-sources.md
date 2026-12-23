@@ -233,6 +233,12 @@ a FAT32 microSD card and install the test image for your Guition revision.
 4. Save the offline settings and select **Sync now**. Wait for the cached
    photo count and a successful sync before disconnecting the network.
 
+The sync status shows downloaded and skipped photos and the card's free
+space. During the first sync, the frame estimates the download after it
+can measure preview sizes. This estimate requires a photo count from
+Immich, which uses the API key's `asset.statistics` permission. Sync works
+with the usual photo permissions if the estimate is unavailable.
+
 The frame stores compressed previews on the card. During an outage it can use
 the cached selection, including after losing power and restarting. **Current
 photo selection** can also keep recently downloaded previews. **Selected
