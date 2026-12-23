@@ -254,6 +254,12 @@ screen sleep as a preferred sync window. The frame can also sync with the
 screen on. It leaves a short gap between sync steps while the screen is
 on. Waking the frame interrupts background sync so playback can resume.
 
+The frame leaves space on the card for future refreshes. When an **All
+Photos** cache reaches its limit, each refresh adds a small batch of new
+previews and keeps the older photos that still fit. If the card runs low
+on space, Espframe verifies the active catalogue before reclaiming its
+older recovery copy.
+
 Try these checks on a dedicated test frame.
 
 - Stop Immich while leaving Wi-Fi running. Verify that the frame continues
