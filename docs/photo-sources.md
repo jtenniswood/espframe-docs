@@ -238,6 +238,7 @@ space. During the first sync, the frame estimates the download after it
 can measure preview sizes. This estimate requires a photo count from
 Immich, which uses the API key's `asset.statistics` permission. Sync works
 with the usual photo permissions if the estimate is unavailable.
+The **Offline photos** card follows the frame's **Language** setting.
 
 The frame stores compressed previews on the card. During an outage it can use
 the cached selection, including after losing power and restarting. **Current
@@ -265,6 +266,8 @@ Try these checks on a dedicated test frame.
   and run **Sync now** to verify that the recovered space can be reused.
 - Interrupt a later refresh and verify that the prior cached selection is
   still available. Let the screen sleep to give cleanup time to run.
+- On a test card, damage one cached preview. The frame skips it during
+  offline playback and queues a replacement for when Immich is reachable.
 - Remove and reinsert the card. Verify that the frame detects its absence
   and can play the cached selection again after reinsertion. Also test
   **Clear offline cache**.
