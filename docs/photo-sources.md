@@ -267,6 +267,12 @@ request, so a large cache may take longer to refresh. If the card runs low on
 space, Espframe verifies the active catalogue before reclaiming its older
 recovery copy.
 
+If a manual or scheduled sync still needs space, Espframe can reclaim previews
+from an inactive Espframe cache on the same card. It retires that selection
+before removing previews. If you switch back to the retired selection, sync
+again to rebuild it. The current selection and unrelated card files are
+preserved during reclamation.
+
 Try these checks on a dedicated test frame.
 
 - Stop Immich while leaving Wi-Fi running. Verify that the frame continues
@@ -280,6 +286,9 @@ Try these checks on a dedicated test frame.
   network, and check the updated selection.
 - Fill an **All Photos** cache to its limit. Archive one cached photo in
   Immich, refresh, then verify it no longer appears in offline playback.
+- Near the card's cache limit, switch to a different selection and sync.
+  Verify that the frame can reuse space from the previous cache and that
+  unrelated files on the card are still present.
 - Cancel a first sync after some previews have downloaded. The frame can
   reclaim those unpublished previews while disconnected. Connect again
   and run **Sync now** to verify that the recovered space can be reused.
