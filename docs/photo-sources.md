@@ -251,7 +251,8 @@ weekly on Monday, or monthly on the first day. Refresh times use the frame’s
 time zone. Hourly refreshes use the minute from the selected time. **Prefer
 syncing while screen is off** gives playback priority and uses scheduled
 screen sleep as a preferred sync window. The frame can also sync with the
-screen on.
+screen on. It leaves a short gap between sync steps while the screen is
+on. Waking the frame interrupts background sync so playback can resume.
 
 Try these checks on a dedicated test frame.
 
@@ -273,7 +274,11 @@ Try these checks on a dedicated test frame.
   **Clear offline cache**.
 
 The card contains readable copies of photo previews. **Clear offline cache**
-removes cached copies for the current offline source. An Immich server
-upgrade may be required to cache composed selections when older versions
-cannot enumerate their filters. During outages, **Memories** can show the
-most recently synchronized date window.
+removes cached copies for the current offline source. On older Immich
+servers, the frame can cache photos that match any selected album, person
+or tag. Each photo is stored once even if it matches multiple queries.
+The first sync shows a download estimate when Immich can report a count
+for the selection. Some filters still require structured search, including
+exclusions and minimum ratings.
+During outages, **Memories** can show the most recently synchronized
+date window.
