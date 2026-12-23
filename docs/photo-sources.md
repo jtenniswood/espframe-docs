@@ -218,3 +218,48 @@ Use **Frequency** in the web UI to control slideshow timing and disconnect handl
 Increase **Connection Timeout** if you have a slow server or large photo library and see false disconnects.
 
 Before showing the connection-failed screen, EspFrame retries temporary Immich errors. If Immich returns an API key error, the frame shows **Invalid API Key**; otherwise it shows **Unable to connect to Immich**.
+
+## Test offline photos on microSD
+
+Offline photos are available in a native test build. Use a dedicated frame with
+a FAT32 microSD card and install the test image for your Guition revision.
+
+1. Set up Wi-Fi and Immich. Open the frame’s web settings with
+   `?developer=experimental` at the end of the address.
+2. Turn on **Enable in-development features**. Open **Offline photos**
+   in the **Developer** card and turn on **Enable offline caching**.
+3. Use **Current photo selection** to cache the frame’s filters, or choose
+   **Selected album** and paste an Immich album link or ID.
+4. Save the offline settings and select **Sync now**. Wait for the cached
+   photo count and a successful sync before disconnecting the network.
+
+The frame stores compressed previews on the card. During an outage it can use
+the cached selection, including after losing power and restarting. **Current
+photo selection** can also keep recently downloaded previews. **Selected
+album** keeps a specific album ready for outages while the online slideshow
+uses the usual settings.
+
+The default storage limit is 4 GiB. Set the refresh to manual, hourly, daily,
+weekly on Monday, or monthly on the first day. Refresh times use the frame’s
+time zone. Hourly refreshes use the minute from the selected time. **Prefer
+syncing while screen is off** gives playback priority and uses scheduled
+screen sleep as a preferred sync window. The frame can also sync with the
+screen on.
+
+On a test frame, try these checks after the first sync.
+
+- Stop Immich while leaving Wi-Fi running. Verify that the frame continues
+  showing cached photos and returns to online playback when Immich is back.
+- Disconnect Wi-Fi and power-cycle the frame. Verify that the stored photos
+  still play after the frame restarts.
+- Add or remove a photo in the selected album. Sync again, disconnect the
+  network, and check the updated selection.
+- Interrupt a refresh. Verify that the prior cached selection is still
+  available. Also test **Clear offline cache** and the status shown when the
+  card is missing.
+
+The card contains readable copies of photo previews. **Clear offline cache**
+removes cached copies for the current offline source. An Immich server
+upgrade may be required to cache composed selections when older versions
+cannot enumerate their filters. During outages, **Memories** can show the
+most recently synchronized date window.
