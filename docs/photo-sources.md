@@ -246,7 +246,7 @@ syncing while screen is off** gives playback priority and uses scheduled
 screen sleep as a preferred sync window. The frame can also sync with the
 screen on.
 
-On a test frame, try these checks after the first sync.
+Try these checks on a dedicated test frame.
 
 - Stop Immich while leaving Wi-Fi running. Verify that the frame continues
   showing cached photos and returns to online playback when Immich is back.
@@ -254,9 +254,14 @@ On a test frame, try these checks after the first sync.
   still play after the frame restarts.
 - Add or remove a photo in the selected album. Sync again, disconnect the
   network, and check the updated selection.
-- Interrupt a refresh. Verify that the prior cached selection is still
-  available. Also test **Clear offline cache** and the status shown when the
-  card is missing.
+- Cancel a first sync after some previews have downloaded. The frame can
+  reclaim those unpublished previews while disconnected. Connect again
+  and run **Sync now** to verify that the recovered space can be reused.
+- Interrupt a later refresh and verify that the prior cached selection is
+  still available. Let the screen sleep to give cleanup time to run.
+- Remove and reinsert the card. Verify that the frame detects its absence
+  and can play the cached selection again after reinsertion. Also test
+  **Clear offline cache**.
 
 The card contains readable copies of photo previews. **Clear offline cache**
 removes cached copies for the current offline source. An Immich server
