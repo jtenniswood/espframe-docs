@@ -300,6 +300,11 @@ Try these checks on a dedicated test frame.
   still available. Let the screen sleep to give cleanup time to run.
 - On a test card, damage one cached preview. The frame skips it during
   offline playback and queues a replacement for when Immich is reachable.
+- On a card with a very small test album, move the preview files out of
+  the cache directory and leave the catalogue in place. Boot the frame
+  without Wi-Fi. When the recovery hotspot starts, the screen should
+  show its setup instructions. Keep one preview intact in a repeat of
+  the test and verify that the frame can still start the slideshow.
 - Revoke a test API key in Immich. Let the frame receive the rejection,
   disconnect Wi-Fi, then restart the frame. The old cache should stay out
   of playback. Restore access and sync to build a fresh cache.
