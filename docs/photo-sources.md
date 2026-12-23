@@ -280,12 +280,20 @@ Try these checks on a dedicated test frame.
   still available. Let the screen sleep to give cleanup time to run.
 - On a test card, damage one cached preview. The frame skips it during
   offline playback and queues a replacement for when Immich is reachable.
+- Revoke a test API key in Immich. Let the frame receive the rejection,
+  disconnect Wi-Fi, then restart the frame. The old cache should stay out
+  of playback. Restore access and sync to build a fresh cache.
 - Remove and reinsert the card. Verify that the frame detects its absence
   and can play the cached selection again after reinsertion. Also test
   **Clear offline cache**.
 
-The card contains readable copies of photo previews. **Clear offline cache**
-removes cached copies for the current offline source. On older Immich
+When Immich reports that the API key is invalid, the frame stops using
+that connection's cache. The rejection survives an offline restart. Once
+Immich accepts the connection again, a new sync builds a fresh cache.
+
+The card contains readable copies of photo previews, including from an
+invalidated cache. **Clear offline cache** removes cached copies for the
+current offline source. On older Immich
 servers, the frame can cache photos that match any selected album, person
 or tag. Each photo is stored once even if it matches multiple queries.
 The first sync shows a download estimate when Immich can report a count
