@@ -222,7 +222,8 @@ Before showing the connection-failed screen, EspFrame retries temporary Immich e
 ## Test offline photos on microSD
 
 Offline photos are available in a native test build. Use a dedicated frame with
-a FAT32 microSD card and install the test image for your Guition revision.
+a microSD card and install the test image for your Guition revision. Use a FAT32
+card or format it on the frame.
 
 1. Set up Wi-Fi and Immich. Open the frame’s web settings with
    `?developer=experimental` at the end of the address.
@@ -239,6 +240,12 @@ can measure preview sizes. This estimate requires a photo count from
 Immich, which uses the API key's `asset.statistics` permission. Sync works
 with the usual photo permissions if the estimate is unavailable.
 The **Offline photos** card follows the frame's **Language** setting.
+
+To prepare a card on the frame, select **Format SD card** in **Offline photos**
+and confirm the prompt. **Formatting erases every file on the inserted card.**
+The option works with caching off and can prepare a card the frame cannot
+currently mount. Keep the card inserted until **SD card formatted** appears,
+then enable caching and sync your photo selection.
 
 The frame stores compressed previews on the card. During an outage it can use
 the cached selection, including after losing power and restarting. **Current
