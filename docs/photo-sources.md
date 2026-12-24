@@ -241,11 +241,30 @@ Immich, which uses the API key's `asset.statistics` permission. Sync works
 with the usual photo permissions if the estimate is unavailable.
 The **Offline photos** card follows the frame's **Language** setting.
 
-To prepare a card on the frame, select **Format SD card** in **Offline photos**
+Under **Offline photos**, the storage bar shows space used by the active
+photo selection, other data (including older caches), and available space.
+The capacity estimate starts at 256 KiB per preview and adjusts to measured
+sizes. The first sync shows an estimated time remaining when Immich supplies
+a photo count and the frame has processed enough previews.
+
+Open **Manage card** to check a card with caching on or off. Select **Check
+again** after inserting or replacing a card. If the card responds but its
+filesystem is unsupported or damaged, the frame can prepare it. On a readable
+card, **Test SD card** writes and verifies a temporary 64 KiB file, removes
+it, and reports approximate read and write speeds.
+
+To prepare a card on the frame, select **Format SD card** in **Manage card**
 and confirm the prompt. **Formatting erases every file on the inserted card.**
-The option works with caching off and can prepare a card the frame cannot
-currently mount. Keep the card inserted until **SD card formatted** appears,
-then enable caching and sync your photo selection.
+The frame checks the card identity, pauses automatic slide changes, and
+verifies the new filesystem with a read and write test. Keep the card inserted
+until **SD card formatted** appears. Enable caching and select **Sync now**
+to fill the card if a refresh has not already started.
+
+Choose **Sync while screen is off** to queue a single refresh. It waits for
+the screen to turn off and pauses if the screen wakes. **Cancel sync** clears
+this request. After an interrupted sync, the frame checks the selection with
+Immich again and reuses completed previews with matching revisions. It
+downloads a partially transferred preview again.
 
 The frame stores compressed previews on the card. During an outage it can use
 the cached selection, including after losing power and restarting. **Current
