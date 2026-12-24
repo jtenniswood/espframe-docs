@@ -53,7 +53,7 @@ The web admin password is optional. If you set one, sign in as `espframe` with t
 Without a password, anyone who can reach the page through the allowed VPN routes can change settings. Restrict access to trusted devices on the VPN server. Keep TCP port 80 closed to the public internet.
 
 ::: warning Before turning off WireGuard
-Turning off WireGuard ends your remote session immediately. Make sure you can reach the frame on its local Wi-Fi network before disconnecting.
+If you turn off **Connect through WireGuard** while using the tunnel, the browser asks you to confirm. Choose **Cancel** to stay connected. Confirming ends your remote session immediately, so make sure you can reach the frame on its local Wi-Fi network first.
 :::
 
 ## Private key and backups
