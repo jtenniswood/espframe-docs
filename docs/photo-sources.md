@@ -218,3 +218,137 @@ Use **Frequency** in the web UI to control slideshow timing and disconnect handl
 Increase **Connection Timeout** if you have a slow server or large photo library and see false disconnects.
 
 Before showing the connection-failed screen, EspFrame retries temporary Immich errors. If Immich returns an API key error, the frame shows **Invalid API Key**; otherwise it shows **Unable to connect to Immich**.
+
+## Test offline photos on microSD
+
+Offline photos are available in a native test build. Use a dedicated frame with
+a microSD card and install the test image for your Guition revision. Use a FAT32
+card or format it on the frame.
+
+1. Set up Wi-Fi and Immich. Open the frame’s web settings with
+   `?developer=experimental` at the end of the address.
+2. Turn on **Enable in-development features**. Open **Offline photos**
+   in the **Developer** card and turn on **Enable offline caching**.
+3. Use **Current photo selection** to cache the frame’s filters, or choose
+   **Selected album** and paste an Immich album link or ID.
+4. Save the offline settings and select **Sync now**. Wait for the cached
+   photo count and a successful sync before disconnecting the network.
+
+The sync status shows downloaded and skipped photos and the card's free
+space. During the first sync, the frame estimates the download after it
+can measure preview sizes. This estimate requires a photo count from
+Immich, which uses the API key's `asset.statistics` permission. Sync works
+with the usual photo permissions if the estimate is unavailable.
+The **Offline photos** card follows the frame's **Language** setting.
+
+Under **Offline photos**, the storage bar shows space used by the active
+photo selection, other data (including older caches), and available space.
+The capacity estimate starts at 256 KiB per preview and adjusts to measured
+sizes. The first sync shows an estimated time remaining when Immich supplies
+a photo count and the frame has processed enough previews.
+
+Open **Manage card** to check a card with caching on or off. Select **Check
+again** after inserting or replacing a card. If the card responds but its
+filesystem is unsupported or damaged, the frame can prepare it. On a readable
+card, **Test SD card** writes and verifies a temporary 64 KiB file, removes
+it, and reports approximate read and write speeds.
+
+To prepare a card on the frame, select **Format SD card** in **Manage card**
+and confirm the prompt. **Formatting erases every file on the inserted card.**
+The frame checks the card identity, pauses automatic slide changes, and
+verifies the new filesystem with a read and write test. Keep the card inserted
+until **SD card formatted** appears. Enable caching and select **Sync now**
+to fill the card if a refresh has not already started.
+
+Choose **Sync while screen is off** to queue a single refresh. It waits for
+the screen to turn off and pauses if the screen wakes. **Cancel sync** clears
+this request. After an interrupted sync, the frame checks the selection with
+Immich again and reuses completed previews with matching revisions. It
+downloads a partially transferred preview again.
+
+The frame stores compressed previews on the card. During an outage it can use
+the cached selection, including after losing power and restarting. **Current
+photo selection** can also keep recently downloaded previews. **Selected
+album** keeps a specific album ready for outages while the online slideshow
+uses the usual settings.
+
+If the frame restarts without a valid clock, a relative capture-date filter
+uses the last local date recorded with its synced or recently cached photos.
+The filter returns to the current date once the clock is available.
+
+The default storage limit is 4 GiB. Set the refresh to manual, hourly, daily,
+weekly on Monday, or monthly on the first day. Refresh times use the frame’s
+time zone. Hourly refreshes use the minute from the selected time. **Prefer
+syncing while screen is off** gives playback priority and uses scheduled
+screen sleep as a preferred sync window. The frame can also sync with the
+screen on. It leaves a short gap between sync steps while the screen is
+on. Waking the frame interrupts background sync so playback can resume.
+
+The frame leaves space on the card for future refreshes. When an **All
+Photos** cache reaches its limit, each refresh can add a small batch of new
+previews. The frame checks older previews against Immich and keeps the photos
+that still match and fit. If Immich fails to complete the check, the previous
+offline selection stays available. Older Immich versions check one photo per
+request, so a large cache may take longer to refresh. If the card runs low on
+space, Espframe verifies the active catalogue before reclaiming its older
+recovery copy.
+
+If a manual or scheduled sync still needs space, Espframe can reclaim previews
+from an inactive Espframe cache on the same card. It retires that selection
+before removing previews. If you switch back to the retired selection, sync
+again to rebuild it. The current selection and unrelated card files are
+preserved during reclamation.
+
+Try these checks on a dedicated test frame.
+
+- Stop Immich while leaving Wi-Fi running. Verify that the frame continues
+  showing cached photos and returns to online playback when Immich is back.
+- Disconnect Wi-Fi and power-cycle the frame. Verify that the stored photos
+  still play after the frame restarts.
+- Repeat the offline power cycle with a relative capture-date filter. Check
+  that the frame can play matches from the last recorded date before it
+  regains its clock.
+- Add or remove a photo in the selected album. Sync again, disconnect the
+  network, and check the updated selection.
+- Fill an **All Photos** cache to its limit. Archive one cached photo in
+  Immich after it appears in offline playback. Refresh, disconnect Wi-Fi
+  again, and swipe backward through the earlier photos without rebooting.
+  The archived photo should be gone from swipe history. If it is still on
+  screen when the refresh finishes, it can stay visible until the next
+  transition.
+- Near the card's cache limit, switch to a different selection and sync.
+  Verify that the frame can reuse space from the previous cache and that
+  unrelated files on the card are still present.
+- Cancel a first sync after some previews have downloaded. The frame can
+  reclaim those unpublished previews while disconnected. Connect again
+  and run **Sync now** to verify that the recovered space can be reused.
+- Interrupt a later refresh and verify that the prior cached selection is
+  still available. Let the screen sleep to give cleanup time to run.
+- On a test card, damage one cached preview. The frame skips it during
+  offline playback and queues a replacement for when Immich is reachable.
+- On a card with a very small test album, move the preview files out of
+  the cache directory and leave the catalogue in place. Boot the frame
+  without Wi-Fi. When the recovery hotspot starts, the screen should
+  show its setup instructions. Keep one preview intact in a repeat of
+  the test and verify that the frame can still start the slideshow.
+- Revoke a test API key in Immich. Let the frame receive the rejection,
+  disconnect Wi-Fi, then restart the frame. The old cache should stay out
+  of playback. Restore access and sync to build a fresh cache.
+- Remove and reinsert the card. Verify that the frame detects its absence
+  and can play the cached selection again after reinsertion. Also test
+  **Clear offline cache**.
+
+When Immich reports that the API key is invalid, the frame stops using
+that connection's cache. The rejection survives an offline restart. Once
+Immich accepts the connection again, a new sync builds a fresh cache.
+
+The card contains readable copies of photo previews, including from an
+invalidated cache. **Clear offline cache** removes cached copies for the
+current offline source. On older Immich
+servers, the frame can cache photos that match any selected album, person
+or tag. Each photo is stored once even if it matches multiple queries.
+The first sync shows a download estimate when Immich can report a count
+for the selection. Some filters still require structured search, including
+exclusions and minimum ratings.
+During outages, **Memories** can show the most recently synchronized
+date window.
