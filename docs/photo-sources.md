@@ -186,6 +186,16 @@ Use **Photo Display** to control how photos are fitted to the screen.
 
 **Transition** options: **Cross Fade** blends the old photo into the new one; **Fade to Black** and **Fade to White** fade out to a solid colour before the new photo fades in; **Slide** moves the new photo in over the old one, and runs in the opposite direction when you swipe back. When a portrait photo is joined by its pair, the pair cross-fades in instead of moving.
 
+### Show single portraits in full
+
+On native firmware with **Single portrait framing**, you can keep portraits in full view while cropping landscape photos to fill the screen.
+
+1. Open **Immich → Photo Display** and set **Display Mode** to **Crop to fit**.
+2. Set **Single portrait framing** to **Show full image**.
+3. If **Portrait Pairing** is on, turn off **Show Paired Portraits Only** so portraits without a match can appear.
+
+On a landscape screen, a single portrait now appears with black bars on either side. Landscape photos and portrait pairs keep their existing framing. To use **Display Mode** for single portraits again, choose **Follow photo framing** (the default).
+
 ---
 
 ## Metadata
