@@ -7,6 +7,8 @@ description: Capture EspFrame startup logs over USB in a desktop browser and sha
 
 USB logs show what EspFrame is doing during startup, Wi-Fi setup, Home Assistant connection, and photo loading. You can capture them in Chrome or Edge without installing a serial-monitor program.
 
+If you can open the frame’s settings and only need recent application messages or a screenshot, use [Diagnostics in the web interface](/troubleshooting#diagnostics) without a cable.
+
 ## What you need
 
 - A desktop computer running **Chrome or Edge**.
