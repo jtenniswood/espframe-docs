@@ -92,6 +92,18 @@ Display behavior is configured from the frame web UI:
 - Use [screen tone and night warmth](/screen-tone) if the panel looks too blue or too warm.
 - Use [touch controls](/touch-controls) if you need wake, sleep, or next-photo gestures, including left/right image-set navigation.
 
+## Capture the Screen and Device Logs {#diagnostics}
+
+Open the frame’s web page and choose **Device → System → Diagnostics**. On native firmware that supports this feature, **Enable Diagnostics** is off by default. Turn it on before reproducing the problem.
+
+- **Capture current frame** shows a snapshot of the display. If the screen is asleep, wake it and try again. Choose **Download capture** to save `espframe-screen.png` at the display’s full resolution. Capture again to refresh the preview.
+- **View live logs** opens the **Logs** tab. You can also open that tab directly with Diagnostics off.
+- **Export device logs** saves `espframe-device-logs.txt` with up to 64 recent application messages collected since you enabled Diagnostics or last restarted the frame. If there are no entries yet, reproduce the problem and try again. Export before restarting or turning Diagnostics off to keep those messages.
+
+Anyone with access to the frame’s settings can use these tools while Diagnostics is on. The switch stays on after a restart, so turn it off when you finish. Review photos, captions and network details before sharing either file.
+
+If you can’t reach the web page or need the full startup log, [collect logs over USB](/collect-usb-logs).
+
 ## Manual Firmware Builds {#manual-esphome-builds}
 
 If you are building locally instead of using the web installer, start with [Manual Setup for EspFrame](/manual-setup). Manual setup is useful when you want direct control over YAML substitutions, secrets, and local build behavior.
